@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo aanvragen – PlayUnited</title>
+<meta name="description" content="Vraag een demo van PlayUnited aan: een kwartier, een kop koffie en jullie eigen vragen.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Barlow:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBFCF7}
+a{color:#0E7C66}a:hover{color:#0a5c4c}
+input,select,textarea,button{font:inherit}
+input:focus,select:focus,textarea:focus{outline:3px solid #B9DC3A;outline-offset:1px}
+</style>
+</head>
+<body>
+<div style="font-family: Barlow, system-ui, sans-serif; color: #12263F; background: #FBFCF7; overflow-x: hidden">
+
+<header style="position: relative; overflow: hidden; background: #E4F4EA">
+<div aria-hidden="true" style="position: absolute; width: 520px; height: 520px; border-radius: 50%; background: #CDEBD9; right: -140px; top: -220px"></div>
+<div aria-hidden="true" style="position: absolute; width: 110px; height: 110px; border-radius: 50%; background: #B9DC3A; right: 22%; bottom: -40px; opacity: .6"></div>
+<nav style="position: relative; max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px" aria-label="Hoofdmenu">
+<a href="/" style="display: flex; align-items: center; gap: 10px; color: #12263F; text-decoration: none; margin-right: auto">
+<svg width="44" height="44" viewBox="0 0 200 200" aria-hidden="true"><defs><clipPath id="pu-l-nav"><rect x="0" y="0" width="100" height="200"></rect></clipPath></defs><g transform="translate(100 100) scale(1.25) translate(-100 -100)"><path d="M58 76 V116 A42 42 0 0 0 142 116 V76" stroke="#12263F" stroke-width="28" stroke-linecap="round" fill="none"></path><path d="M58 76 V116 A42 42 0 0 0 142 116 V76" stroke="#0E7C66" stroke-width="28" stroke-linecap="round" fill="none" clip-path="url(#pu-l-nav)"></path><circle cx="100" cy="76" r="20" fill="#B9DC3A"></circle><path d="M88 61 Q97 76 88 91 M112 61 Q103 76 112 91" stroke="#fff" stroke-width="3" fill="none"></path></g></svg>
+<span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 28px; letter-spacing: .03em">PLAYUNITED</span>
+</a>
+<a href="/#herken" style="color: #12263F; text-decoration: none; font-weight: 600">Herken je dit?</a>
+<a href="/#waarvoor" style="color: #12263F; text-decoration: none; font-weight: 600">Waar we voor staan</a>
+<a href="/#hoe" style="color: #12263F; text-decoration: none; font-weight: 600">Hoe het werkt</a>
+<a href="/#wie" style="color: #12263F; text-decoration: none; font-weight: 600">Over ons</a>
+<a href="/contact" style="color: #12263F; text-decoration: none; font-weight: 600">Contact</a>
+</nav>
+<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 36px 24px 72px; display: flex; flex-direction: column; gap: 16px">
+<span style="align-self: flex-start; background: #fff; color: #0E7C66; font-weight: 700; letter-spacing: .06em; font-size: 14px; padding: 8px 14px; border-radius: 999px">DEMO AANVRAGEN</span>
+<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: clamp(44px, 5.6vw, 68px); line-height: 1; font-weight: 800">Een kwartier, een kop koffie<br>en jullie eigen vragen</h1>
+<p style="margin: 0; font-size: 20px; color: #2E4257; max-width: 660px; line-height: 1.5">Vertel ons iets over jullie club. Dan laten we zien hoe PlayUnited leden bij elkaar brengt, op de club of online.</p>
+</div>
+</header>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 96px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+<form name="demo" method="POST" action="/bedankt" data-netlify="true" netlify-honeypot="bot-veld" style="flex: 999 1 560px; min-width: 0; background: #fff; border: 1.5px solid #E3EAE5; border-radius: 28px; padding: 36px; display: flex; flex-direction: column; gap: 20px">
+<input type="hidden" name="form-name" value="demo">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px">
+<label for="d-naam" style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">Je naam<input id="d-naam" name="naam" required="" autocomplete="name" style="padding: 14px 16px; border: 1.5px solid #CFDDD5; border-radius: 14px; font-size: 17px; background: #FBFCF7"></label>
+<label for="d-club" style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">Vereniging<input id="d-club" name="vereniging" required="" autocomplete="organization" style="padding: 14px 16px; border: 1.5px solid #CFDDD5; border-radius: 14px; font-size: 17px; background: #FBFCF7"></label>
+<label for="d-functie" style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">Je rol bij de club<input id="d-functie" name="functie" placeholder="Bijvoorbeeld voorzitter of commissielid" style="padding: 14px 16px; border: 1.5px solid #CFDDD5; border-radius: 14px; font-size: 17px; background: #FBFCF7"></label>
+<label for="d-leden" style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">Aantal leden<select id="d-leden" name="leden" style="padding: 14px 16px; border: 1.5px solid #CFDDD5; border-radius: 14px; font-size: 17px; background: #FBFCF7"><option>Tot 150</option><option>150 tot 400</option><option>400 tot 800</option><option>Meer dan 800</option></select></label>
+<label for="d-mail" style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">E-mailadres<input id="d-mail" name="email" type="email" required="" autocomplete="email" style="padding: 14px 16px; border: 1.5px solid #CFDDD5; border-radius: 14px; font-size: 17px; background: #FBFCF7"></label>
+<label for="d-tel" style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">Telefoon <span style="font-weight: 400; color: #4A5A6A">(niet verplicht)</span><input id="d-tel" name="telefoon" type="tel" autocomplete="tel" style="padding: 14px 16px; border: 1.5px solid #CFDDD5; border-radius: 14px; font-size: 17px; background: #FBFCF7"></label>
+</div>
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<legend style="font-weight: 600; padding: 0; margin-bottom: 8px">Welke sporten speelt jullie club?</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<label style="display: flex; align-items: center; gap: 8px; background: #E4F4EA; border-radius: 999px; padding: 12px 20px"><input type="radio" name="sport" value="padel"> Padel</label>
+<label style="display: flex; align-items: center; gap: 8px; background: #E4F4EA; border-radius: 999px; padding: 12px 20px"><input type="radio" name="sport" value="tennis"> Tennis</label>
+<label style="display: flex; align-items: center; gap: 8px; background: #E4F4EA; border-radius: 999px; padding: 12px 20px"><input type="radio" name="sport" value="beide" checked=""> Allebei</label>
+</div>
+</fieldset>
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<legend style="font-weight: 600; padding: 0; margin-bottom: 8px">Waar wil je de demo?</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<label style="display: flex; align-items: center; gap: 8px; background: #EEF7CF; border-radius: 999px; padding: 12px 20px"><input type="radio" name="vorm" value="locatie" checked=""> Op onze club</label>
+<label style="display: flex; align-items: center; gap: 8px; background: #EEF7CF; border-radius: 999px; padding: 12px 20px"><input type="radio" name="vorm" value="online"> Online</label>
+</div>
+</fieldset>
+<label for="d-bericht" style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">Wat speelt er bij jullie? <span style="font-weight: 400; color: #4A5A6A">(niet verplicht)</span><textarea id="d-bericht" name="bericht" rows="4" placeholder="Bijvoorbeeld: nieuwe leden haken af, of het zijn altijd dezelfde vrijwilligers" style="padding: 14px 16px; border: 1.5px solid #CFDDD5; border-radius: 14px; font-size: 17px; resize: vertical; background: #FBFCF7"></textarea></label>
+<p style="display: none"><label>Laat dit leeg <input name="bot-veld"></label></p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+<button type="submit" style="font-weight: 700; font-size: 18px; background: #0E7C66; color: #fff; border: 0; border-radius: 999px; padding: 16px 30px; cursor: pointer">Demo aanvragen</button>
+<span style="color: #4A5A6A; font-size: 15px">We gebruiken je gegevens alleen om contact op te nemen over de demo.</span>
+</div>
+</form>
+
+<aside style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 18px">
+<div style="background: #12263F; color: #fff; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 18px; position: relative; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; width: 140px; height: 140px; border-radius: 50%; background: #0E7C66; right: -50px; top: -50px"></div>
+<h2 style="position: relative; margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 32px; font-weight: 800">Zo gaat het</h2>
+<ol style="position: relative; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px">
+<li style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #B9DC3A; color: #12263F; display: flex; align-items: center; justify-content: center; font-weight: 700">1</span><span style="color: #C9D6DF; line-height: 1.5"><b style="color: #fff">We bellen of mailen je</b> om samen een moment te kiezen.</span></li>
+<li style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #B9DC3A; color: #12263F; display: flex; align-items: center; justify-content: center; font-weight: 700">2</span><span style="color: #C9D6DF; line-height: 1.5"><b style="color: #fff">Een kwartier rondkijken</b> in de app, aan de hand van jullie eigen vragen.</span></li>
+<li style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #B9DC3A; color: #12263F; display: flex; align-items: center; justify-content: center; font-weight: 700">3</span><span style="color: #C9D6DF; line-height: 1.5"><b style="color: #fff">Een voorstel</b> dat past bij jullie club.</span></li>
+</ol>
+</div>
+<div style="background: #EEF7CF; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 8px">
+<b style="font-size: 19px">Neem gerust iemand mee</b>
+<span style="color: #2E4257; line-height: 1.55">Bijvoorbeeld de vrijwilliger die nu alles regelt. Die ziet het snelst wat er makkelijker kan.</span>
+</div>
+<div style="background: #fff; border: 1.5px solid #E3EAE5; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+<b style="font-size: 18px">Liever eerst even bellen?</b>
+<span style="color: #4A5A6A; line-height: 1.5">Je vindt onze gegevens op de pagina <a href="/contact">Contact</a>.</span>
+</div>
+</aside>
+</main>
+
+<footer style="background: #0E7C66; color: #DFF2E9">
+<div style="max-width: 1200px; margin: 0 auto; padding: 36px 24px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center">
+<span style="display: flex; flex-direction: column; gap: 2px; margin-right: auto"><b style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 24px; color: #fff; letter-spacing: .03em">PLAYUNITED</b><span style="font-size: 15px">Bringing players together.</span></span>
+<a href="/" style="color: #fff">Home</a>
+<a href="/contact" style="color: #fff">Contact</a>
+<span>play-united.nl</span>
+</div>
+</footer>
+</div>
+
+</body>
+</html>

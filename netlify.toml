@@ -1,0 +1,17 @@
+# Website PlayUnited: gewone HTML-pagina's, geen bouwstap.
+[build]
+  publish = "."
+  command = ""
+
+# De werkbestanden hoeven niet online.
+[[redirects]]
+  from = "/README.md"
+  to = "/"
+  status = 301
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
