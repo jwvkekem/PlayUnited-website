@@ -14,6 +14,11 @@ Het ontwerp staat op het canvas "Website PlayUnited" in Claude Design. Daar word
 
 Afspraken en besluiten: projectdocument `claude/playunited-website.md` (project "AI PlayUnited").
 
+## Bijwerken vanaf het canvas ("zet de site bij")
+1. De drie canvasbestanden (`project/Main.dc.html`, `Demo.dc.html`, `Contact.dc.html`) opnieuw ophalen.
+2. `python3 _werk/bouw.py <map met de canvasbestanden> .` maakt index.html, demo.html en contact.html opnieuw. bedankt.html en favicon.svg blijven zoals ze zijn.
+3. Lokaal bekijken, committen en pushen naar `main`.
+
 ## Online
 Netlify, gekoppeld aan deze repo (branch `main`), zonder bouwstap. Elke push naar `main` zet de site bij.
 

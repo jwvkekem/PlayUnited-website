@@ -5,6 +5,12 @@
 
 # De werkbestanden hoeven niet online.
 [[redirects]]
+  from = "/_werk/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/README.md"
   to = "/"
   status = 301
