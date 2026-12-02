@@ -12,7 +12,7 @@ doel = Path(sys.argv[2])
 
 PAGINAS = {
     "Main.dc.html": ("index.html", "PlayUnited – Samen spelen, samen club",
-                     "PlayUnited brengt de leden van tennis- en padelverenigingen bij elkaar. Nieuwe leden vinden aansluiting, iedereen speelt op zijn eigen niveau en vrijwilligers hoeven niet alles alleen te dragen."),
+                     "Zorg dat leden elkaar vinden, niet alleen hun baan. PlayUnited helpt tennis- en padelverenigingen: leden vinden nieuwe spelers en spelen samen, de vereniging houdt de regie en de organisatie gaat zoveel mogelijk automatisch."),
     "Waarom.dc.html": ("waarom.html", "Waarom PlayUnited",
                        "Het clubgevoel is niet weg. Het zit in tientallen appgroepjes, en niet iedereen zit erin. Waarom PlayUnited."),
     "Herken.dc.html": ("herken.html", "Herken je dit? – PlayUnited",
