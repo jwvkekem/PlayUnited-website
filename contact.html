@@ -13,6 +13,11 @@
 body{margin:0;background:#FBFCF7}
 a{color:#0E7C66}a:hover{color:#0a5c4c}
 input,textarea,button{font:inherit}
+.menu-breed{display:flex}
+.menu-smal{display:none}
+.menu-smal summary{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:12px 18px;font-weight:700;color:#12263F}
+.menu-smal[open] summary{background:#12263F;color:#fff}
+@media (max-width: 1180px){.menu-breed{display:none}.menu-smal{display:block}}
 input:focus,textarea:focus{outline:3px solid #B9DC3A;outline-offset:1px}
 </style>
 </head>
@@ -22,16 +27,33 @@ input:focus,textarea:focus{outline:3px solid #B9DC3A;outline-offset:1px}
 <header style="position: relative; overflow: hidden; background: #E4F4EA">
 <div aria-hidden="true" style="position: absolute; width: 520px; height: 520px; border-radius: 50%; background: #CDEBD9; right: -140px; top: -220px"></div>
 <div aria-hidden="true" style="position: absolute; width: 300px; height: 300px; border-radius: 50%; background: #E8F5BE; left: -120px; bottom: -200px"></div>
-<nav style="position: relative; max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px" aria-label="Hoofdmenu">
-<a href="/" style="display: flex; align-items: center; gap: 10px; color: #12263F; text-decoration: none; margin-right: auto">
+<nav style="position: relative; max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px" aria-label="Hoofdmenu">
+<a href="/" aria-label="PlayUnited, naar Home" style="display: flex; align-items: center; gap: 10px; color: #12263F; text-decoration: none; margin-right: auto">
 <svg width="44" height="44" viewBox="0 0 200 200" aria-hidden="true"><defs><clipPath id="pu-l-nav"><rect x="0" y="0" width="100" height="200"></rect></clipPath></defs><g transform="translate(100 100) scale(1.25) translate(-100 -100)"><path d="M58 76 V116 A42 42 0 0 0 142 116 V76" stroke="#12263F" stroke-width="28" stroke-linecap="round" fill="none"></path><path d="M58 76 V116 A42 42 0 0 0 142 116 V76" stroke="#0E7C66" stroke-width="28" stroke-linecap="round" fill="none" clip-path="url(#pu-l-nav)"></path><circle cx="100" cy="76" r="20" fill="#B9DC3A"></circle><path d="M88 61 Q97 76 88 91 M112 61 Q103 76 112 91" stroke="#fff" stroke-width="3" fill="none"></path></g></svg>
 <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 28px; letter-spacing: .03em">PLAYUNITED</span>
 </a>
-<a href="/#herken" style="color: #12263F; text-decoration: none; font-weight: 600">Herken je dit?</a>
-<a href="/#waarvoor" style="color: #12263F; text-decoration: none; font-weight: 600">Waar we voor staan</a>
-<a href="/#hoe" style="color: #12263F; text-decoration: none; font-weight: 600">Hoe het werkt</a>
-<a href="/#wie" style="color: #12263F; text-decoration: none; font-weight: 600">Over ons</a>
+<div class="menu-breed" style="flex-wrap: wrap; align-items: center; gap: 14px 20px">
+<a href="/waarom" style="color: #12263F; text-decoration: none; font-weight: 600">Waarom PlayUnited</a>
+<a href="/herken" style="color: #12263F; text-decoration: none; font-weight: 600">Herken je dit?</a>
+<a href="/waar-we-voor-staan" style="color: #12263F; text-decoration: none; font-weight: 600">Waar we voor staan</a>
+<a href="/hoe-het-werkt" style="color: #12263F; text-decoration: none; font-weight: 600">Hoe het werkt</a>
+<a href="/over-ons" style="color: #12263F; text-decoration: none; font-weight: 600">Over ons</a>
+<a href="/contact" aria-current="page" style="color: #0E7C66; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; text-decoration-color: #B9DC3A; font-weight: 700">Contact</a>
 <a href="/demo" style="background: #12263F; color: #fff; text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 999px">Demo aanvragen</a>
+</div>
+<details class="menu-smal">
+<summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menu</summary>
+<div style="margin-top: 10px; background: #fff; border-radius: 20px; padding: 8px; display: flex; flex-direction: column; gap: 4px; box-shadow: 0 16px 40px rgba(18,38,63,.16)">
+<a href="/" style="display: block; padding: 14px 18px; border-radius: 14px; color: #12263F; text-decoration: none; font-weight: 700; font-size: 18px; background: #FBFCF7">Home</a>
+<a href="/waarom" style="display: block; padding: 14px 18px; border-radius: 14px; color: #12263F; text-decoration: none; font-weight: 700; font-size: 18px; background: #FBFCF7">Waarom PlayUnited</a>
+<a href="/herken" style="display: block; padding: 14px 18px; border-radius: 14px; color: #12263F; text-decoration: none; font-weight: 700; font-size: 18px; background: #FBFCF7">Herken je dit?</a>
+<a href="/waar-we-voor-staan" style="display: block; padding: 14px 18px; border-radius: 14px; color: #12263F; text-decoration: none; font-weight: 700; font-size: 18px; background: #FBFCF7">Waar we voor staan</a>
+<a href="/hoe-het-werkt" style="display: block; padding: 14px 18px; border-radius: 14px; color: #12263F; text-decoration: none; font-weight: 700; font-size: 18px; background: #FBFCF7">Hoe het werkt</a>
+<a href="/over-ons" style="display: block; padding: 14px 18px; border-radius: 14px; color: #12263F; text-decoration: none; font-weight: 700; font-size: 18px; background: #FBFCF7">Over ons</a>
+<a href="/contact" style="display: block; padding: 14px 18px; border-radius: 14px; color: #0E7C66; text-decoration: none; font-weight: 700; font-size: 18px; background: #FBFCF7">Contact</a>
+<a href="/demo" style="display: block; padding: 14px 18px; border-radius: 14px; color: #12263F; text-decoration: none; font-weight: 700; font-size: 18px; background: #FBFCF7">Demo aanvragen</a>
+</div>
+</details>
 </nav>
 <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 36px 24px 72px; display: flex; flex-direction: column; gap: 16px">
 <span style="align-self: flex-start; background: #fff; color: #0E7C66; font-weight: 700; letter-spacing: .06em; font-size: 14px; padding: 8px 14px; border-radius: 999px">CONTACT</span>
@@ -78,9 +100,16 @@ input:focus,textarea:focus{outline:3px solid #B9DC3A;outline-offset:1px}
 </form>
 </main>
 
+<section style="max-width: 1200px; margin: 0 auto; padding: 24px 24px 0">
+<div style="border-top: 1.5px solid #DCE5E0; padding-top: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px">
+<a href="/" style="background: #fff; border: 1.5px solid #DCE5E0; color: #12263F; text-decoration: none; font-weight: 700; font-size: 17px; padding: 14px 24px; border-radius: 999px">← Terug naar Home</a>
+
+</div>
+</section>
+<div style="height: 64px"></div>
 <footer style="background: #0E7C66; color: #DFF2E9">
 <div style="max-width: 1200px; margin: 0 auto; padding: 36px 24px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center">
-<span style="display: flex; flex-direction: column; gap: 2px; margin-right: auto"><b style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 24px; color: #fff; letter-spacing: .03em">PLAYUNITED</b><span style="font-size: 15px">Bringing players together.</span></span>
+<span style="display: flex; flex-direction: column; gap: 2px; margin-right: auto"><b style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 24px; color: #fff; letter-spacing: .03em">PLAYUNITED</b><span style="font-size: 15px">Wij brengen gewoon spelers samen.</span></span>
 <a href="/" style="color: #fff">Home</a>
 <a href="/demo" style="color: #fff">Demo aanvragen</a>
 <span>play-united.nl</span>
