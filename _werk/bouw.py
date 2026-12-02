@@ -23,8 +23,8 @@ PAGINAS = {
                     "Hoe PlayUnited werkt: van ik wil spelen tot medespelers, activiteit, baan en iets terugdoen voor de club."),
     "OverOns.dc.html": ("over-ons.html", "Over ons – PlayUnited",
                         "Wij zijn John Willem, Pam en Oscar en spelen zelf tennis en padel. PlayUnited is ontstaan bij DDH in Zwijndrecht."),
-    "Demo.dc.html": ("demo.html", "Demo aanvragen – PlayUnited",
-                     "Vraag een demo van PlayUnited aan: een kwartier, een kop koffie en jullie eigen vragen."),
+    "Demo.dc.html": ("demo.html", "Plan een kennismaking – PlayUnited",
+                     "Plan een kennismaking met PlayUnited. Wij komen graag bij jullie op de club langs en laten zien hoe het werkt."),
     "Contact.dc.html": ("contact.html", "Contact – PlayUnited",
                         "Vragen over PlayUnited? Neem contact op met John Willem, Pam en Oscar."),
 }
