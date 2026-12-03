@@ -146,11 +146,11 @@ _c = (doel / "contact.html").read_text(encoding="utf-8")
 _kop = _c[:_c.index("</head>")]
 _kop = re.sub(r"<title>.*?</title>", "<title>Bedankt – PlayUnited</title>", _kop)
 _kop = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Bedankt voor je bericht aan PlayUnited.">', _kop)
-_nav = re.search(r"(<header .*?</nav>)", _c, re.S).group(1)
+_nav = re.search(r'(<div class="kopbalk".*?<header [^>]*>(?:\s*<div aria-hidden="true"[^>]*></div>)*)', _c, re.S).group(1)
 _voet = re.search(r"(<footer .*?</footer>)", _c, re.S).group(1)
 (doel / "bedankt.html").write_text(f"""{_kop}</head>
 <body>
-<div style="font-family: Barlow, system-ui, sans-serif; color: #12263F; background: #FBFCF7; overflow-x: hidden; min-height: 100vh; display: flex; flex-direction: column">
+<div style="font-family: Barlow, system-ui, sans-serif; color: #12263F; background: #FBFCF7; overflow-x: clip; min-height: 100vh; display: flex; flex-direction: column">
 {_nav}
 <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 48px 24px 96px; display: flex; flex-direction: column; gap: 18px; width: 100%; box-sizing: border-box">
 <span style="align-self: flex-start; background: #fff; color: #0E7C66; font-weight: 700; letter-spacing: .06em; font-size: 14px; padding: 8px 14px; border-radius: 999px">BEDANKT</span>

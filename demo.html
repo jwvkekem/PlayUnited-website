@@ -18,15 +18,15 @@ input,select,textarea,button{font:inherit}
 .menu-smal summary{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:12px 18px;font-weight:700;color:#12263F}
 .menu-smal[open] summary{background:#12263F;color:#fff}
 @media (max-width: 1180px){.menu-breed{display:none}.menu-smal{display:block}}
+html{scroll-padding-top:96px}
+.menu-smal > div{max-height:calc(100vh - 110px);overflow:auto}
 input:focus,select:focus,textarea:focus{outline:3px solid #B9DC3A;outline-offset:1px}
 </style>
 </head>
 <body>
-<div style="font-family: Barlow, system-ui, sans-serif; color: #12263F; background: #FBFCF7; overflow-x: hidden">
+<div style="font-family: Barlow, system-ui, sans-serif; color: #12263F; background: #FBFCF7; overflow-x: clip">
 
-<header style="position: relative; overflow: hidden; background: #E4F4EA">
-<div aria-hidden="true" style="position: absolute; width: 520px; height: 520px; border-radius: 50%; background: #CDEBD9; right: -140px; top: -220px"></div>
-<div aria-hidden="true" style="position: absolute; width: 110px; height: 110px; border-radius: 50%; background: #B9DC3A; right: 22%; bottom: -40px; opacity: .6"></div>
+<div class="kopbalk" style="position: sticky; top: 0; z-index: 50; background: #E4F4EA; border-bottom: 1px solid rgba(18,38,63,.06)">
 <nav style="position: relative; max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px" aria-label="Hoofdmenu">
 <a href="/" aria-label="PlayUnited, naar Home" style="display: flex; align-items: center; gap: 10px; color: #12263F; text-decoration: none; margin-right: auto">
 <svg width="44" height="44" viewBox="0 0 200 200" aria-hidden="true"><defs><clipPath id="pu-l-nav"><rect x="0" y="0" width="100" height="200"></rect></clipPath></defs><g transform="translate(100 100) scale(1.25) translate(-100 -100)"><path d="M58 76 V116 A42 42 0 0 0 142 116 V76" stroke="#12263F" stroke-width="28" stroke-linecap="round" fill="none"></path><path d="M58 76 V116 A42 42 0 0 0 142 116 V76" stroke="#0E7C66" stroke-width="28" stroke-linecap="round" fill="none" clip-path="url(#pu-l-nav)"></path><circle cx="100" cy="76" r="20" fill="#B9DC3A"></circle><path d="M88 61 Q97 76 88 91 M112 61 Q103 76 112 91" stroke="#fff" stroke-width="3" fill="none"></path></g></svg>
@@ -55,6 +55,10 @@ input:focus,select:focus,textarea:focus{outline:3px solid #B9DC3A;outline-offset
 </div>
 </details>
 </nav>
+</div>
+<header style="position: relative; overflow: hidden; background: #E4F4EA">
+<div aria-hidden="true" style="position: absolute; width: 520px; height: 520px; border-radius: 50%; background: #CDEBD9; right: -140px; top: -220px"></div>
+<div aria-hidden="true" style="position: absolute; width: 110px; height: 110px; border-radius: 50%; background: #B9DC3A; right: 22%; bottom: -40px; opacity: .6"></div>
 <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 36px 24px 72px; display: flex; flex-direction: column; gap: 16px">
 <span style="align-self: flex-start; background: #fff; color: #0E7C66; font-weight: 700; letter-spacing: .06em; font-size: 14px; padding: 8px 14px; border-radius: 999px">PLAN EEN KENNISMAKING</span>
 <h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: clamp(44px, 5.6vw, 68px); line-height: 1; font-weight: 800">Wij komen graag<br>bij jullie langs</h1>
