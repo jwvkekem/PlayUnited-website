@@ -21,12 +21,15 @@ button{font:inherit}
 .menu-smal[open] summary{background:#12263F;color:#fff}
 @media (max-width: 1180px){.menu-breed{display:none}.menu-smal{display:block}}
 html{scroll-padding-top:96px}
+.kopbalk{margin-bottom:-82px;background:transparent;transition:background-color .2s ease,box-shadow .2s ease}
+.kopbalk.vast{background:#E4F4EA;box-shadow:0 1px 0 rgba(18,38,63,.08)}
+.kopbalk nav{min-height:82px;box-sizing:border-box}
 .menu-smal > div{max-height:calc(100vh - 110px);overflow:auto}
 </style>
 </head>
 <body>
 <div style="font-family: Barlow, system-ui, sans-serif; color: #12263F; background: #FBFCF7; overflow-x: clip">
-<div class="kopbalk" style="position: sticky; top: 0; z-index: 50; background: #E4F4EA; border-bottom: 1px solid rgba(18,38,63,.06)">
+<div class="kopbalk" style="position: sticky; top: 0; z-index: 50">
 <nav style="position: relative; max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px" aria-label="Hoofdmenu">
 <a href="/" aria-label="PlayUnited, naar Home" style="display: flex; align-items: center; gap: 10px; color: #12263F; text-decoration: none; margin-right: auto">
 <svg width="44" height="44" viewBox="0 0 200 200" aria-hidden="true"><defs><clipPath id="pu-l-nav"><rect x="0" y="0" width="100" height="200"></rect></clipPath></defs><g transform="translate(100 100) scale(1.25) translate(-100 -100)"><path d="M58 76 V116 A42 42 0 0 0 142 116 V76" stroke="#12263F" stroke-width="28" stroke-linecap="round" fill="none"></path><path d="M58 76 V116 A42 42 0 0 0 142 116 V76" stroke="#0E7C66" stroke-width="28" stroke-linecap="round" fill="none" clip-path="url(#pu-l-nav)"></path><circle cx="100" cy="76" r="20" fill="#B9DC3A"></circle><path d="M88 61 Q97 76 88 91 M112 61 Q103 76 112 91" stroke="#fff" stroke-width="3" fill="none"></path></g></svg>
@@ -56,7 +59,7 @@ html{scroll-padding-top:96px}
 </details>
 </nav>
 </div>
-<header style="position: relative; overflow: hidden; background: #E4F4EA">
+<header style="position: relative; overflow: hidden; background: #E4F4EA; padding-top: 82px">
 <div aria-hidden="true" style="position: absolute; width: 620px; height: 620px; border-radius: 50%; background: #CDEBD9; right: -160px; top: -200px"></div>
 <div aria-hidden="true" style="position: absolute; width: 360px; height: 360px; border-radius: 50%; background: #E8F5BE; left: -140px; bottom: -180px"></div>
 <div aria-hidden="true" style="position: absolute; width: 120px; height: 120px; border-radius: 50%; background: #B9DC3A; right: 38%; bottom: 60px; opacity: .55"></div>
@@ -168,7 +171,7 @@ html{scroll-padding-top:96px}
 </main>
 <footer style="background: #0E7C66; color: #DFF2E9">
 <div style="max-width: 1200px; margin: 0 auto; padding: 36px 24px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center">
-<span style="display: flex; flex-direction: column; gap: 2px; margin-right: auto"><b style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 24px; color: #fff; letter-spacing: .03em">PLAYUNITED</b><span style="font-size: 15px">Wij brengen gewoon spelers samen.</span></span>
+<span style="display: flex; flex-direction: column; gap: 2px; margin-right: auto"><b style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 24px; color: #fff; letter-spacing: .03em">PLAYUNITED</b><span style="font-size: 15px">Bringing players together</span></span>
 <a href="/demo" style="color: #fff">Plan een kennismaking</a>
 <a href="/contact" style="color: #fff">Contact</a>
 <span>play-united.nl</span>
@@ -176,5 +179,8 @@ html{scroll-padding-top:96px}
 </footer>
 </div>
 
+<script>
+(function(){var b=document.querySelector('.kopbalk');if(!b)return;function z(){b.classList.toggle('vast',window.scrollY>4)}z();window.addEventListener('scroll',z,{passive:true})})();
+</script>
 </body>
 </html>

@@ -93,6 +93,11 @@ def kaarten_html(kaarten) -> str:
     return "\n".join(regels)
 
 
+BALK_JS = """<script>
+(function(){var b=document.querySelector('.kopbalk');if(!b)return;function z(){b.classList.toggle('vast',window.scrollY>4)}z();window.addEventListener('scroll',z,{passive:true})})();
+</script>"""
+
+
 def pagina(naam: str) -> str:
     html = (bron / naam).read_text(encoding="utf-8")
     uitnaam, titel, omschrijving = PAGINAS[naam]
@@ -130,6 +135,7 @@ def pagina(naam: str) -> str:
 <body>
 {inhoud}
 {extra_js}
+{BALK_JS}
 </body>
 </html>
 """
@@ -162,6 +168,7 @@ _voet = re.search(r"(<footer .*?</footer>)", _c, re.S).group(1)
 <div style="flex: 1"></div>
 {_voet}
 </div>
+{BALK_JS}
 </body>
 </html>
 """, encoding="utf-8")
