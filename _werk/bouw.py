@@ -12,7 +12,7 @@ doel = Path(sys.argv[2])
 
 PAGINAS = {
     "Main.dc.html": ("index.html", "PlayUnited – Samen spelen, samen club",
-                     "Zorg dat leden elkaar vinden, niet alleen hun baan. PlayUnited helpt tennis- en padelverenigingen: leden vinden nieuwe spelers en spelen samen, de vereniging houdt de regie en de organisatie gaat zoveel mogelijk automatisch."),
+                     "Wij verbinden leden. PlayUnited helpt tennis- en padelverenigingen: leden vinden nieuwe spelers en spelen samen, de vereniging houdt de regie en de organisatie gaat zoveel mogelijk automatisch."),
     "Waarom.dc.html": ("waarom.html", "Waarom PlayUnited",
                        "Het clubgevoel is niet weg. Het zit in tientallen appgroepjes, en niet iedereen zit erin. Waarom PlayUnited."),
     "Herken.dc.html": ("herken.html", "Herken je dit? – PlayUnited",
@@ -52,17 +52,17 @@ def esc(t: str) -> str:
 
 
 KAART_CSS = """
-.kaart{text-align:left;cursor:pointer;background:#1B3550;color:#fff;border:1.5px solid #2C4A68;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:10px;min-height:230px;font:inherit}
-.kaart[aria-pressed="true"]{background:#B9DC3A;color:#12263F;border-color:#B9DC3A}
-.kaart .label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.06em}
-.kaart .label-uit{color:#9FB3C2}
-.kaart .rondje{width:16px;height:16px;border-radius:50%;border:2px solid #9FB3C2}
-.kaart b{font-size:20px;line-height:1.25}
-.kaart .tekst{font-size:15px;line-height:1.5}
-.kaart .zin{color:#C9D6DF}
+.kaart{text-align:left;cursor:pointer;background:#fff;color:#12263F;border:1px solid #E3EAE5;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px;min-height:230px;font:inherit}
+.kaart[aria-pressed="true"]{background:#E4F4EA;border:1.5px solid #0E7C66}
+.kaart .label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;letter-spacing:.06em}
+.kaart .label-uit{color:#56687A}
+.kaart .label-aan{color:#0E7C66}
+.kaart .rondje{width:16px;height:16px;border-radius:50%;border:2px solid #8A9BAA}
+.kaart b{font-family:'Outfit',sans-serif;font-size:22px;line-height:1.3;font-weight:500}
+.kaart .tekst{font-size:17px;line-height:1.6;color:#2A3D52}
 .kaart[aria-pressed="true"] .label-uit,.kaart[aria-pressed="true"] .zin{display:none}
 .kaart[aria-pressed="false"] .label-aan,.kaart[aria-pressed="false"] .hulp{display:none}
-.kaart:focus-visible{outline:3px solid #B9DC3A;outline-offset:3px}
+.kaart:focus-visible{outline:3px solid #0E7C66;outline-offset:3px}
 """
 
 KAART_JS = """<script>
@@ -85,7 +85,7 @@ def kaarten_html(kaarten) -> str:
         regels.append(
             '<button type="button" class="kaart" aria-pressed="false">'
             '<span class="label label-uit"><span class="rondje"></span>TIK ALS JE HET HERKENT</span>'
-            '<span class="label label-aan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#12263F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>HERKEN IK</span>'
+            '<span class="label label-aan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E7C66" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>HERKEN IK</span>'
             f'<b>{esc(titel)}</b>'
             f'<span class="tekst zin">{esc(zin)}</span>'
             f'<span class="tekst hulp">{esc(hulp)}</span>'
@@ -108,11 +108,9 @@ def pagina(naam: str) -> str:
         kaarten = kaarten_uit_script(html)
         assert len(kaarten) >= 5, "kaarten niet gevonden"
         inhoud = re.sub(r"<sc-for .*?</sc-for>", lambda m: kaarten_html(kaarten), inhoud, flags=re.S)
-        inhoud = inhoud.replace("{{ kop }}</b>", "Tik aan wat je herkent.</b>")
-        inhoud = inhoud.replace('<b style="font-family: \'Barlow Condensed\', sans-serif; font-size: 30px; line-height: 1.1">Tik aan',
-                                '<b id="herken-kop" style="font-family: \'Barlow Condensed\', sans-serif; font-size: 30px; line-height: 1.1">Tik aan')
-        inhoud = inhoud.replace('<span style="font-size: 17px; color: #4A5A6A; line-height: 1.5">{{ zin }}</span>',
-                                '<span id="herken-zin" style="font-size: 17px; color: #4A5A6A; line-height: 1.5" aria-live="polite">Bij elke kaart zie je meteen hoe PlayUnited helpt.</span>')
+        inhoud, n1 = re.subn(r'<b style="([^"]*)">\{\{ kop \}\}</b>', r'<b id="herken-kop" style="\1">Tik aan wat je herkent.</b>', inhoud)
+        inhoud, n2 = re.subn(r'<span style="([^"]*)">\{\{ zin \}\}</span>', r'<span id="herken-zin" style="\1" aria-live="polite">Bij elke kaart zie je meteen hoe PlayUnited helpt.</span>', inhoud)
+        assert n1 == 1 and n2 == 1, "kop of zin van Herken niet gevonden"
         extra_css, extra_js = KAART_CSS, KAART_JS
     # formulieren: na versturen naar de bedankpagina
     inhoud = inhoud.replace('<form name="demo" method="POST"', '<form name="demo" method="POST" action="/bedankt"')
@@ -156,13 +154,13 @@ _nav = re.search(r'(<div class="kopbalk".*?<header [^>]*>(?:\s*<div aria-hidden=
 _voet = re.search(r"(<footer .*?</footer>)", _c, re.S).group(1)
 (doel / "bedankt.html").write_text(f"""{_kop}</head>
 <body>
-<div style="font-family: Barlow, system-ui, sans-serif; color: #12263F; background: #FBFCF7; overflow-x: clip; min-height: 100vh; display: flex; flex-direction: column">
+<div style="font-family: Inter, system-ui, sans-serif; font-size: 18px; color: #12263F; background: #FBFCF7; overflow-x: clip; min-height: 100vh; display: flex; flex-direction: column">
 {_nav}
 <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 48px 24px 96px; display: flex; flex-direction: column; gap: 18px; width: 100%; box-sizing: border-box">
-<span style="align-self: flex-start; background: #fff; color: #0E7C66; font-weight: 700; letter-spacing: .06em; font-size: 14px; padding: 8px 14px; border-radius: 999px">BEDANKT</span>
-<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: clamp(44px, 5.6vw, 68px); line-height: 1; font-weight: 800">Fijn, we hebben je bericht</h1>
-<p style="margin: 0; font-size: 20px; color: #2E4257; max-width: 620px; line-height: 1.5">We nemen zo snel mogelijk contact met je op. Tot die tijd: zet de koffie maar vast klaar.</p>
-<a href="/" style="align-self: flex-start; background: #0E7C66; color: #fff; text-decoration: none; font-weight: 700; font-size: 18px; padding: 16px 28px; border-radius: 999px">← Terug naar Home</a>
+<span style="align-self: flex-start; background: #fff; color: #0E7C66; font-weight: 700; letter-spacing: .06em; font-size: 15px; padding: 9px 16px; border-radius: 999px">BEDANKT</span>
+<h1 style="margin: 0; font-family: 'Outfit', sans-serif; font-size: clamp(40px, 4.8vw, 64px); line-height: 1.1; font-weight: 400; letter-spacing: -0.02em">Fijn, we hebben je bericht</h1>
+<p style="margin: 0; font-size: 21px; color: #2A3D52; max-width: 700px; line-height: 1.55">We nemen zo snel mogelijk contact met je op. Tot die tijd: zet de koffie maar vast klaar.</p>
+<a href="/" style="align-self: flex-start; background: #0E7C66; color: #fff; text-decoration: none; font-weight: 600; font-size: 18px; padding: 16px 28px; border-radius: 999px">← Terug naar Home</a>
 </div>
 </header>
 <div style="flex: 1"></div>

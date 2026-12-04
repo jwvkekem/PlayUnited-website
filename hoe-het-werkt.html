@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Barlow:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&amp;family=Outfit:wght@300;400;500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#FBFCF7}
 a{color:#0E7C66}a:hover{color:#0a5c4c}
@@ -16,9 +16,10 @@ details summary{cursor:pointer;list-style:none}
 details summary::-webkit-details-marker{display:none}
 button{font:inherit}
 .menu-breed{display:flex}
+.menu-breed a{font-size:17px}
 .menu-smal{display:none}
 .menu-smal summary{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:12px 18px;font-weight:700;color:#12263F}
-.menu-smal[open] summary{background:#12263F;color:#fff}
+.menu-smal[open] summary{background:#0E7C66;color:#fff}
 @media (max-width: 1180px){.menu-breed{display:none}.menu-smal{display:block}}
 html{scroll-padding-top:96px}
 .kopbalk{margin-bottom:-82px;background:transparent;transition:background-color .2s ease,box-shadow .2s ease}
@@ -28,7 +29,7 @@ html{scroll-padding-top:96px}
 </style>
 </head>
 <body>
-<div style="font-family: Barlow, system-ui, sans-serif; color: #12263F; background: #FBFCF7; overflow-x: clip">
+<div style="font-family: Inter, system-ui, sans-serif; font-size: 18px; color: #12263F; background: #FBFCF7; overflow-x: clip">
 <div class="kopbalk" style="position: sticky; top: 0; z-index: 50">
 <nav style="position: relative; max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px" aria-label="Hoofdmenu">
 <a href="/" aria-label="PlayUnited, naar Home" style="display: flex; align-items: center; gap: 10px; color: #12263F; text-decoration: none; margin-right: auto">
@@ -42,7 +43,7 @@ html{scroll-padding-top:96px}
 <a href="/hoe-het-werkt" aria-current="page" style="color: #0E7C66; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; text-decoration-color: #B9DC3A; font-weight: 700">Hoe het werkt</a>
 <a href="/over-ons" style="color: #12263F; text-decoration: none; font-weight: 600">Over ons</a>
 <a href="/contact" style="color: #12263F; text-decoration: none; font-weight: 600">Contact</a>
-<a href="/demo" style="background: #12263F; color: #fff; text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 999px">Plan een kennismaking</a>
+<a href="/demo" style="background: #0E7C66; color: #fff; text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 999px">Plan een kennismaking</a>
 </div>
 <details class="menu-smal">
 <summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menu</summary>
@@ -60,62 +61,61 @@ html{scroll-padding-top:96px}
 </nav>
 </div>
 <header style="position: relative; overflow: hidden; background: #E4F4EA; padding-top: 82px">
-<div aria-hidden="true" style="position: absolute; width: 420px; height: 420px; border-radius: 50%; background: #CDEBD9; right: -120px; top: -260px"></div>
+<div aria-hidden="true" style="position: absolute; width: 420px; height: 420px; border-radius: 50%; background: #D6EFE0; right: -140px; top: -200px"></div>
+<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 36px 24px 72px; display: flex; flex-direction: column; gap: 16px">
+<span style="align-self: flex-start; background: #fff; color: #0E7C66; font-weight: 700; letter-spacing: .06em; font-size: 15px; padding: 9px 16px; border-radius: 999px">HOE HET WERKT</span>
+<h1 style="margin: 0; max-width: 860px; font-family: 'Outfit', sans-serif; font-size: clamp(40px, 4.8vw, 64px); line-height: 1.1; font-weight: 400; letter-spacing: -0.02em">Het begint met: ik wil spelen</h1>
+<p style="margin: 0; font-size: 21px; color: #2A3D52; max-width: 700px; line-height: 1.55">Leden hoeven niets te downloaden. Ze zetten de app op het beginscherm van hun telefoon, en de club zet hem in de eigen kleuren.</p>
+</div>
 </header>
 <main>
-<section id="hoe" style="background: #E4F4EA">
-<div style="max-width: 1200px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 36px">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
-<span style="font-weight: 700; letter-spacing: .08em; color: #0E7C66; font-size: 15px">HOE HET WERKT</span>
-<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 54px; line-height: 1.02; font-weight: 800">Het begint met: ik wil spelen</h2>
-<p style="margin: 0; color: #2E4257; font-size: 19px; line-height: 1.5">Leden hoeven niets te downloaden. Ze zetten de app op het beginscherm van hun telefoon, en de club zet hem in de eigen kleuren.</p>
-</div>
+<section id="hoe">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 48px; display: flex; flex-direction: column; gap: 56px">
 <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px">
-<li style="background: #fff; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="width: 40px; height: 40px; border-radius: 50%; background: #12263F; color: #B9DC3A; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px">1</span><b style="font-size: 19px">Ik wil spelen</b><span style="color: #4A5A6A; line-height: 1.5">Geef aan wanneer je kunt en op welk niveau je speelt.</span></li>
-<li style="background: #fff; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="width: 40px; height: 40px; border-radius: 50%; background: #12263F; color: #B9DC3A; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px">2</span><b style="font-size: 19px">Medespelers</b><span style="color: #4A5A6A; line-height: 1.5">De app laat zien wie er op jouw niveau kan, ook buiten je eigen groepje.</span></li>
-<li style="background: #fff; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="width: 40px; height: 40px; border-radius: 50%; background: #12263F; color: #B9DC3A; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px">3</span><b style="font-size: 19px">Partij of activiteit</b><span style="color: #4A5A6A; line-height: 1.5">Vrij spelen, ladder, americano of clinic, met een chat erbij.</span></li>
-<li style="background: #fff; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="width: 40px; height: 40px; border-radius: 50%; background: #12263F; color: #B9DC3A; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px">4</span><b style="font-size: 19px">Baan</b><span style="color: #4A5A6A; line-height: 1.5">Groep compleet? Dan staat de baan klaar, binnen de regels van de club.</span></li>
-<li style="background: #0E7C66; color: #fff; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="width: 40px; height: 40px; border-radius: 50%; background: #B9DC3A; color: #12263F; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px">5</span><b style="font-size: 19px">En iets terugdoen</b><span style="color: #DFF2E9; line-height: 1.5">Een bardienst of klus pak je net zo makkelijk op.</span></li>
+<li style="background: #fff; border: 1px solid #E3EAE5; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="width: 40px; height: 40px; border-radius: 50%; background: #0E7C66; color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 22px">1</span><b style="font-family: 'Outfit', sans-serif; font-size: 24px; font-weight: 500">Ik wil spelen</b><span style="color: #2A3D52; font-size: 18px; line-height: 1.6">Geef aan wanneer je kunt en op welk niveau je speelt.</span></li>
+<li style="background: #fff; border: 1px solid #E3EAE5; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="width: 40px; height: 40px; border-radius: 50%; background: #0E7C66; color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 22px">2</span><b style="font-family: 'Outfit', sans-serif; font-size: 24px; font-weight: 500">Medespelers</b><span style="color: #2A3D52; font-size: 18px; line-height: 1.6">De app laat zien wie er op jouw niveau kan, ook buiten je eigen groepje.</span></li>
+<li style="background: #fff; border: 1px solid #E3EAE5; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="width: 40px; height: 40px; border-radius: 50%; background: #0E7C66; color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 22px">3</span><b style="font-family: 'Outfit', sans-serif; font-size: 24px; font-weight: 500">Partij of activiteit</b><span style="color: #2A3D52; font-size: 18px; line-height: 1.6">Vrij spelen, ladder, americano of clinic, met een chat erbij.</span></li>
+<li style="background: #fff; border: 1px solid #E3EAE5; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="width: 40px; height: 40px; border-radius: 50%; background: #0E7C66; color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 22px">4</span><b style="font-family: 'Outfit', sans-serif; font-size: 24px; font-weight: 500">Baan</b><span style="color: #2A3D52; font-size: 18px; line-height: 1.6">Groep compleet? Dan staat de baan klaar, binnen de regels van de club.</span></li>
+<li style="background: #fff; border: 1.5px solid #B9DC3A; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="width: 40px; height: 40px; border-radius: 50%; background: #0E7C66; color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 22px">5</span><b style="font-family: 'Outfit', sans-serif; font-size: 24px; font-weight: 500">En iets terugdoen</b><span style="color: #2A3D52; font-size: 18px; line-height: 1.6">Een bardienst of klus pak je net zo makkelijk op.</span></li>
 </ol>
 <div style="display: flex; flex-direction: column; gap: 14px">
-<h3 style="margin: 0; font-size: 22px">Kijk even mee</h3>
+<h3 style="margin: 0; font-family: 'Outfit', sans-serif; font-size: 26px; line-height: 1.25; font-weight: 500; letter-spacing: -0.01em">Kijk even mee</h3>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px">
-<div style="aspect-ratio: 16 / 10; background: #12263F; color: #fff; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px"><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#B9DC3A"></circle><path d="M10 8l6 4-6 4z" fill="#12263F"></path></svg><span style="font-weight: 600">Een oproep doen</span></div>
-<div style="aspect-ratio: 16 / 10; background: #12263F; color: #fff; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px"><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#B9DC3A"></circle><path d="M10 8l6 4-6 4z" fill="#12263F"></path></svg><span style="font-weight: 600">Americano</span></div>
-<div style="aspect-ratio: 16 / 10; background: #12263F; color: #fff; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px"><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#B9DC3A"></circle><path d="M10 8l6 4-6 4z" fill="#12263F"></path></svg><span style="font-weight: 600">Mexicano</span></div>
-<div style="aspect-ratio: 16 / 10; background: #12263F; color: #fff; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px"><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#B9DC3A"></circle><path d="M10 8l6 4-6 4z" fill="#12263F"></path></svg><span style="font-weight: 600">King of the Court</span></div>
+<div style="aspect-ratio: 16 / 10; background: #fff; color: #12263F; border: 1px solid #E3EAE5; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px"><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0E7C66"></circle><path d="M10 8l6 4-6 4z" fill="#fff"></path></svg><span style="font-weight: 600">Een oproep doen</span></div>
+<div style="aspect-ratio: 16 / 10; background: #fff; color: #12263F; border: 1px solid #E3EAE5; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px"><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0E7C66"></circle><path d="M10 8l6 4-6 4z" fill="#fff"></path></svg><span style="font-weight: 600">Americano</span></div>
+<div style="aspect-ratio: 16 / 10; background: #fff; color: #12263F; border: 1px solid #E3EAE5; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px"><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0E7C66"></circle><path d="M10 8l6 4-6 4z" fill="#fff"></path></svg><span style="font-weight: 600">Mexicano</span></div>
+<div style="aspect-ratio: 16 / 10; background: #fff; color: #12263F; border: 1px solid #E3EAE5; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px"><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0E7C66"></circle><path d="M10 8l6 4-6 4z" fill="#fff"></path></svg><span style="font-weight: 600">King of the Court</span></div>
 </div>
 </div>
 </div>
 </section>
-<section style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 48px; display: flex; flex-wrap: wrap; gap: 40px">
+<section style="max-width: 1200px; margin: 0 auto; padding: 24px 24px 48px; display: flex; flex-wrap: wrap; gap: 40px">
 <div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-weight: 700; letter-spacing: .08em; color: #0E7C66; font-size: 15px">STABIEL EN VEILIG</span>
-<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 46px; line-height: 1.05; font-weight: 800">Gebouwd om op te vertrouwen</h2>
-<p style="margin: 0; color: #4A5A6A; font-size: 18px; line-height: 1.55">Je ledenlijst hoort veilig te zijn, en de app moet het gewoon doen op zaterdagochtend.</p>
+<span style="font-weight: 600; letter-spacing: .06em; color: #0E7C66; font-size: 15px">STABIEL EN VEILIG</span>
+<h2 style="margin: 0; font-family: 'Outfit', sans-serif; font-size: clamp(32px, 3.4vw, 44px); line-height: 1.15; font-weight: 400; letter-spacing: -0.015em">Gebouwd om op te vertrouwen</h2>
+<p style="margin: 0; color: #2A3D52; font-size: 19px; line-height: 1.65">Je ledenlijst hoort veilig te zijn, en de app moet het gewoon doen op zaterdagochtend.</p>
 </div>
 <div style="flex: 999 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
-<div style="background: #fff; border: 1.5px solid #E3EAE5; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 6px"><b style="font-size: 18px">Tweestapsverificatie</b><span style="color: #4A5A6A; line-height: 1.5">Beheerders loggen in met een tweede stap.</span></div>
-<div style="background: #fff; border: 1.5px solid #E3EAE5; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 6px"><b style="font-size: 18px">Elke dag een back-up</b><span style="color: #4A5A6A; line-height: 1.5">30 dagen bewaard en terug te zetten.</span></div>
-<div style="background: #fff; border: 1.5px solid #E3EAE5; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 6px"><b style="font-size: 18px">Eerst getest</b><span style="color: #4A5A6A; line-height: 1.5">Elke nieuwe versie draait eerst op een aparte testomgeving.</span></div>
-<div style="background: #fff; border: 1.5px solid #E3EAE5; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 6px"><b style="font-size: 18px">Jullie gegevens</b><span style="color: #4A5A6A; line-height: 1.5">Alles is te exporteren. Stoppen kan altijd.</span></div>
+<div style="background: #fff; border: 1px solid #E3EAE5; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><b style="font-family: 'Outfit', sans-serif; font-size: 24px; font-weight: 500">Tweestapsverificatie</b><span style="color: #2A3D52; font-size: 18px; line-height: 1.6">Beheerders loggen in met een tweede stap.</span></div>
+<div style="background: #fff; border: 1px solid #E3EAE5; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><b style="font-family: 'Outfit', sans-serif; font-size: 24px; font-weight: 500">Elke dag een back-up</b><span style="color: #2A3D52; font-size: 18px; line-height: 1.6">30 dagen bewaard en terug te zetten.</span></div>
+<div style="background: #fff; border: 1px solid #E3EAE5; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><b style="font-family: 'Outfit', sans-serif; font-size: 24px; font-weight: 500">Eerst getest</b><span style="color: #2A3D52; font-size: 18px; line-height: 1.6">Elke nieuwe versie draait eerst op een aparte testomgeving.</span></div>
+<div style="background: #fff; border: 1px solid #E3EAE5; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><b style="font-family: 'Outfit', sans-serif; font-size: 24px; font-weight: 500">Jullie gegevens</b><span style="color: #2A3D52; font-size: 18px; line-height: 1.6">Alles is te exporteren. Stoppen kan altijd.</span></div>
 </div>
 </section>
 <section style="max-width: 1200px; margin: 0 auto; padding: 24px 24px 0">
 <div style="border-top: 1.5px solid #DCE5E0; padding-top: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px">
-<a href="/" style="background: #fff; border: 1.5px solid #DCE5E0; color: #12263F; text-decoration: none; font-weight: 700; font-size: 17px; padding: 14px 24px; border-radius: 999px">← Terug naar Home</a>
-<a href="/over-ons" style="background: #0E7C66; color: #fff; text-decoration: none; font-weight: 700; font-size: 17px; padding: 14px 24px; border-radius: 999px">Verder: Over ons →</a>
+<a href="/" style="background: #fff; border: 1.5px solid #DCE5E0; color: #12263F; text-decoration: none; font-weight: 600; font-size: 18px; padding: 15px 26px; border-radius: 999px">← Terug naar Home</a>
+<a href="/over-ons" style="background: #0E7C66; color: #fff; text-decoration: none; font-weight: 600; font-size: 18px; padding: 15px 26px; border-radius: 999px">Verder: Over ons →</a>
 </div>
 </section>
 <section style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 96px">
 <div style="background: #12263F; color: #fff; border-radius: 32px; padding: 52px; display: flex; flex-wrap: wrap; align-items: center; gap: 28px; position: relative; overflow: hidden">
-<div aria-hidden="true" style="position: absolute; width: 260px; height: 260px; border-radius: 50%; background: #0E7C66; right: -70px; top: -90px"></div>
-<div aria-hidden="true" style="position: absolute; width: 90px; height: 90px; border-radius: 50%; background: #B9DC3A; right: 140px; bottom: -30px"></div>
+<div aria-hidden="true" style="position: absolute; width: 260px; height: 260px; border-radius: 50%; background: #1B3550; right: -70px; top: -90px"></div>
 <div style="position: relative; flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 48px; line-height: 1.02; font-weight: 800">Laten we het over jullie club hebben</h2>
-<p style="margin: 0; font-size: 19px; color: #C9D6DF; line-height: 1.5">Wat speelt er bij jullie? Vertel het ons, wij komen graag langs.</p>
+<h2 style="margin: 0; font-family: 'Outfit', sans-serif; font-size: clamp(32px, 3.4vw, 44px); line-height: 1.15; font-weight: 400; letter-spacing: -0.015em">Laten we het over jullie club hebben</h2>
+<p style="margin: 0; font-size: 20px; color: #DCE5EC; line-height: 1.55">Wat speelt er bij jullie? Vertel het ons, wij komen graag langs.</p>
 </div>
-<a href="/demo" style="position: relative; background: #B9DC3A; color: #12263F; text-decoration: none; font-weight: 700; font-size: 18px; padding: 16px 28px; border-radius: 999px">Plan een kennismaking</a>
+<a href="/demo" style="position: relative; background: #0E7C66; color: #fff; box-shadow: 0 0 0 2px #B9DC3A; text-decoration: none; font-weight: 600; font-size: 18px; padding: 16px 28px; border-radius: 999px">Plan een kennismaking</a>
 </div>
 </section>
 </main>

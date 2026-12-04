@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Barlow:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&amp;family=Outfit:wght@300;400;500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#FBFCF7}
 a{color:#0E7C66}a:hover{color:#0a5c4c}
@@ -16,11 +16,13 @@ details summary{cursor:pointer;list-style:none}
 details summary::-webkit-details-marker{display:none}
 button{font:inherit}
 .menu-breed{display:flex}
+.menu-breed a{font-size:17px}
 .menu-smal{display:none}
 .menu-smal summary{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:12px 18px;font-weight:700;color:#12263F}
-.menu-smal[open] summary{background:#12263F;color:#fff}
+.menu-smal[open] summary{background:#0E7C66;color:#fff}
 @media (max-width: 1180px){.menu-breed{display:none}.menu-smal{display:block}}
 html{scroll-padding-top:96px}
+@media (max-width: 900px){.tijdlijn-lijn{display:none}}
 .kopbalk{margin-bottom:-82px;background:transparent;transition:background-color .2s ease,box-shadow .2s ease}
 .kopbalk.vast{background:#E4F4EA;box-shadow:0 1px 0 rgba(18,38,63,.08)}
 .kopbalk nav{min-height:82px;box-sizing:border-box}
@@ -28,7 +30,7 @@ html{scroll-padding-top:96px}
 </style>
 </head>
 <body>
-<div style="font-family: Barlow, system-ui, sans-serif; color: #12263F; background: #FBFCF7; overflow-x: clip">
+<div style="font-family: Inter, system-ui, sans-serif; font-size: 18px; color: #12263F; background: #FBFCF7; overflow-x: clip">
 <div class="kopbalk" style="position: sticky; top: 0; z-index: 50">
 <nav style="position: relative; max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px" aria-label="Hoofdmenu">
 <a href="/" aria-label="PlayUnited, naar Home" style="display: flex; align-items: center; gap: 10px; color: #12263F; text-decoration: none; margin-right: auto">
@@ -42,7 +44,7 @@ html{scroll-padding-top:96px}
 <a href="/hoe-het-werkt" style="color: #12263F; text-decoration: none; font-weight: 600">Hoe het werkt</a>
 <a href="/over-ons" style="color: #12263F; text-decoration: none; font-weight: 600">Over ons</a>
 <a href="/contact" style="color: #12263F; text-decoration: none; font-weight: 600">Contact</a>
-<a href="/demo" style="background: #12263F; color: #fff; text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 999px">Plan een kennismaking</a>
+<a href="/demo" style="background: #0E7C66; color: #fff; text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 999px">Plan een kennismaking</a>
 </div>
 <details class="menu-smal">
 <summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menu</summary>
@@ -60,66 +62,71 @@ html{scroll-padding-top:96px}
 </nav>
 </div>
 <header style="position: relative; overflow: hidden; background: #E4F4EA; padding-top: 82px">
-<div aria-hidden="true" style="position: absolute; width: 420px; height: 420px; border-radius: 50%; background: #CDEBD9; right: -120px; top: -260px"></div>
+<div aria-hidden="true" style="position: absolute; width: 420px; height: 420px; border-radius: 50%; background: #D6EFE0; right: -140px; top: -200px"></div>
+<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 36px 24px 72px; display: flex; flex-direction: column; gap: 16px">
+<span style="align-self: flex-start; background: #fff; color: #0E7C66; font-weight: 700; letter-spacing: .06em; font-size: 15px; padding: 9px 16px; border-radius: 999px">WAAROM PLAYUNITED</span>
+<h1 style="margin: 0; max-width: 860px; font-family: 'Outfit', sans-serif; font-size: clamp(40px, 4.8vw, 64px); line-height: 1.1; font-weight: 400; letter-spacing: -0.02em">Het clubgevoel is niet weg. Het zit in tientallen appgroepjes, en niet iedereen zit erin.</h1>
+</div>
 </header>
 <main>
-<section style="max-width: 1200px; margin: 0 auto; padding: 96px 24px 64px; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
-<span style="font-weight: 700; letter-spacing: .08em; color: #0E7C66; font-size: 15px">WAAROM PLAYUNITED</span>
-<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 54px; line-height: 1.02; font-weight: 800">Het clubgevoel is niet weg. Het zit in tientallen appgroepjes, en niet iedereen zit erin.</h2>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
-<div style="background: #fff; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 1px 0 #E3EAE5">
-<span style="font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 700; color: #0E7C66; letter-spacing: .04em">TOEN</span>
-<h3 style="margin: 0; font-size: 26px; line-height: 1.2">Iedereen tenniste. Iedereen kende elkaar.</h3>
-<p style="margin: 0; color: #4A5A6A; font-size: 17px; line-height: 1.6">De club was één grote familie. Je speelde, bleef hangen op het terras en wist precies wie er zaterdag achter de bar stond.</p>
-</div>
-<div style="background: #fff; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 1px 0 #E3EAE5">
-<span style="font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 700; color: #5E7A12; letter-spacing: .04em">NU</span>
-<h3 style="margin: 0; font-size: 26px; line-height: 1.2">Padel bracht nieuwe energie. En nieuwe groepjes.</h3>
-<p style="margin: 0; color: #4A5A6A; font-size: 17px; line-height: 1.6">Prachtig, al die nieuwe leden. Alleen speelt ieder in zijn eigen kringetje. Wie niemand kent, haakt stil af. En het werk? Dat komt nog steeds op dezelfde schouders.</p>
-</div>
-<div style="background: #0E7C66; color: #fff; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
-<span style="font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 700; color: #B9DC3A; letter-spacing: .04em">MET PLAYUNITED</span>
-<h3 style="margin: 0; font-size: 26px; line-height: 1.2">Weer één club, waar iedereen zijn plek vindt.</h3>
-<p style="margin: 0; color: #DFF2E9; font-size: 17px; line-height: 1.6">Eén plek waar iedereen ziet wat er gebeurt, met wie je kunt spelen en hoe je kunt helpen. Voor de leden, door de leden, en het bestuur houdt de regie.</p>
-</div>
+<section style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 24px">
+<div style="background: #fff; border: 1px solid #E3EAE5; border-radius: 24px; padding: 40px; position: relative">
+<div class="tijdlijn-lijn" aria-hidden="true" style="position: absolute; left: 49px; right: 49px; top: 49px; height: 2px; background: #E3EAE5"></div>
+<ol style="position: relative; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px">
+<li style="position: relative; display: flex; flex-direction: column; gap: 10px; padding-top: 40px">
+<span aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 18px; height: 18px; border-radius: 50%; background: #C9D6DF; box-shadow: 0 0 0 6px #fff"></span>
+<span style="font-weight: 600; color: #0E7C66; font-size: 15px; letter-spacing: .06em">TOEN</span>
+<h3 style="margin: 0; font-family: 'Outfit', sans-serif; font-size: 28px; line-height: 1.25; font-weight: 500; letter-spacing: -0.01em">Iedereen tenniste. Iedereen kende elkaar.</h3>
+<p style="margin: 0; color: #2A3D52; font-size: 19px; line-height: 1.65">De club was één grote familie. Je speelde, bleef hangen op het terras en wist precies wie er zaterdag achter de bar stond.</p>
+</li>
+<li style="position: relative; display: flex; flex-direction: column; gap: 10px; padding-top: 40px">
+<span aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 18px; height: 18px; border-radius: 50%; background: #7FA6C0; box-shadow: 0 0 0 6px #fff"></span>
+<span style="font-weight: 600; color: #0E7C66; font-size: 15px; letter-spacing: .06em">NU</span>
+<h3 style="margin: 0; font-family: 'Outfit', sans-serif; font-size: 28px; line-height: 1.25; font-weight: 500; letter-spacing: -0.01em">Padel bracht nieuwe energie. En nieuwe groepjes.</h3>
+<p style="margin: 0; color: #2A3D52; font-size: 19px; line-height: 1.65">Prachtig, al die nieuwe leden. Alleen speelt ieder in zijn eigen kringetje. Wie niemand kent, haakt stil af. En het werk? Dat komt nog steeds op dezelfde schouders.</p>
+</li>
+<li style="position: relative; display: flex; flex-direction: column; gap: 10px; padding-top: 40px">
+<span aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 18px; height: 18px; border-radius: 50%; background: #0E7C66; box-shadow: 0 0 0 6px #B9DC3A"></span>
+<span style="font-weight: 600; color: #0E7C66; font-size: 15px; letter-spacing: .06em">MET PLAYUNITED</span>
+<h3 style="margin: 0; font-family: 'Outfit', sans-serif; font-size: 28px; line-height: 1.25; font-weight: 500; letter-spacing: -0.01em">Weer één club, waar iedereen zijn plek vindt.</h3>
+<p style="margin: 0; color: #2A3D52; font-size: 19px; line-height: 1.65">Eén plek waar iedereen ziet wat er gebeurt, met wie je kunt spelen en hoe je kunt helpen. Voor de leden, door de leden, en het bestuur houdt de regie.</p>
+</li>
+</ol>
 </div>
 </section>
-<section style="max-width: 1200px; margin: 0 auto; padding: 16px 24px 48px; display: flex; flex-direction: column; gap: 28px">
-<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 46px; line-height: 1.05; font-weight: 800">Twee problemen die elke club kent</h2>
+<section style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 48px; display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-family: 'Outfit', sans-serif; font-size: clamp(32px, 3.4vw, 44px); line-height: 1.15; font-weight: 400; letter-spacing: -0.015em">Twee problemen die elke club kent</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
-<div style="background: #EEF7CF; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-weight: 700; letter-spacing: .08em; color: #3F5410; font-size: 14px">HET PROBLEEM VAN HET LID</span>
-<h3 style="margin: 0; font-size: 28px; line-height: 1.2">Ik wil spelen, maar met wie?</h3>
-<p style="margin: 0; color: #2E4257; font-size: 17px; line-height: 1.6">Lid zijn betekent nog niet dat je automatisch mensen kent om mee te spelen. Vooral nieuwe leden en leden zonder vast groepje moeten zelf hun weg vinden.</p>
+<div style="background: #fff; border: 1px solid #E3EAE5; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-weight: 600; color: #0E7C66; font-size: 15px; letter-spacing: .06em">HET PROBLEEM VAN HET LID</span>
+<h3 style="margin: 0; font-family: 'Outfit', sans-serif; font-size: 28px; line-height: 1.25; font-weight: 500; letter-spacing: -0.01em">Ik wil spelen, maar met wie?</h3>
+<p style="margin: 0; color: #2A3D52; font-size: 19px; line-height: 1.65">Lid zijn betekent nog niet dat je automatisch mensen kent om mee te spelen. Vooral nieuwe leden en leden zonder vast groepje moeten zelf hun weg vinden.</p>
 </div>
-<div style="background: #E4F4EA; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-weight: 700; letter-spacing: .08em; color: #0A5C4C; font-size: 14px">HET PROBLEEM VAN DE VERENIGING</span>
-<h3 style="margin: 0; font-size: 28px; line-height: 1.2">We willen actieve leden, maar niet alles zelf regelen</h3>
-<p style="margin: 0; color: #2E4257; font-size: 17px; line-height: 1.6">Een actieve club vraagt veel organisatie. Aanmeldingen, wachtlijsten, schema's, communicatie en last-minute wijzigingen komen vaak bij dezelfde mensen terecht.</p>
+<div style="background: #fff; border: 1px solid #E3EAE5; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-weight: 600; color: #0E7C66; font-size: 15px; letter-spacing: .06em">HET PROBLEEM VAN DE VERENIGING</span>
+<h3 style="margin: 0; font-family: 'Outfit', sans-serif; font-size: 28px; line-height: 1.25; font-weight: 500; letter-spacing: -0.01em">We willen actieve leden, maar niet alles zelf regelen</h3>
+<p style="margin: 0; color: #2A3D52; font-size: 19px; line-height: 1.65">Een actieve club vraagt veel organisatie. Aanmeldingen, wachtlijsten, schema's, communicatie en last-minute wijzigingen komen vaak bij dezelfde mensen terecht.</p>
 </div>
 </div>
-<div style="background: #0E7C66; color: #fff; border-radius: 28px; padding: 36px; display: flex; flex-direction: column; gap: 10px">
-<span style="font-weight: 700; letter-spacing: .08em; color: #B9DC3A; font-size: 14px">VAN LEDENADMINISTRATIE NAAR LEDENACTIVATIE</span>
-<p style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 36px; line-height: 1.1; font-weight: 700">De administratie vertelt wie er lid is. PlayUnited helpt die leden om elkaar te vinden en samen te spelen.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: baseline; padding: 36px 0 8px; border-top: 1px solid #E3EAE5">
+<span style="flex: 1 1 260px; font-weight: 600; color: #0E7C66; font-size: 15px; letter-spacing: .06em">VAN LEDENADMINISTRATIE NAAR LEDENACTIVATIE</span>
+<p style="flex: 999 1 520px; margin: 0; font-family: 'Outfit', sans-serif; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.3; font-weight: 400; letter-spacing: -0.01em; color: #12263F"><span style="background: linear-gradient(transparent 62%, #E8F5BE 62%)">De administratie vertelt wie er lid is. PlayUnited helpt die leden om elkaar te vinden en samen te spelen.</span></p>
 </div>
 </section>
 <section style="max-width: 1200px; margin: 0 auto; padding: 24px 24px 0">
 <div style="border-top: 1.5px solid #DCE5E0; padding-top: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px">
-<a href="/" style="background: #fff; border: 1.5px solid #DCE5E0; color: #12263F; text-decoration: none; font-weight: 700; font-size: 17px; padding: 14px 24px; border-radius: 999px">← Terug naar Home</a>
-<a href="/herken" style="background: #0E7C66; color: #fff; text-decoration: none; font-weight: 700; font-size: 17px; padding: 14px 24px; border-radius: 999px">Verder: Herken je dit? →</a>
+<a href="/" style="background: #fff; border: 1.5px solid #DCE5E0; color: #12263F; text-decoration: none; font-weight: 600; font-size: 18px; padding: 15px 26px; border-radius: 999px">← Terug naar Home</a>
+<a href="/herken" style="background: #0E7C66; color: #fff; text-decoration: none; font-weight: 600; font-size: 18px; padding: 15px 26px; border-radius: 999px">Verder: Herken je dit? →</a>
 </div>
 </section>
 <section style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 96px">
 <div style="background: #12263F; color: #fff; border-radius: 32px; padding: 52px; display: flex; flex-wrap: wrap; align-items: center; gap: 28px; position: relative; overflow: hidden">
-<div aria-hidden="true" style="position: absolute; width: 260px; height: 260px; border-radius: 50%; background: #0E7C66; right: -70px; top: -90px"></div>
-<div aria-hidden="true" style="position: absolute; width: 90px; height: 90px; border-radius: 50%; background: #B9DC3A; right: 140px; bottom: -30px"></div>
+<div aria-hidden="true" style="position: absolute; width: 260px; height: 260px; border-radius: 50%; background: #1B3550; right: -70px; top: -90px"></div>
 <div style="position: relative; flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 48px; line-height: 1.02; font-weight: 800">Laten we het over jullie club hebben</h2>
-<p style="margin: 0; font-size: 19px; color: #C9D6DF; line-height: 1.5">Wat speelt er bij jullie? Vertel het ons, wij komen graag langs.</p>
+<h2 style="margin: 0; font-family: 'Outfit', sans-serif; font-size: clamp(32px, 3.4vw, 44px); line-height: 1.15; font-weight: 400; letter-spacing: -0.015em">Laten we het over jullie club hebben</h2>
+<p style="margin: 0; font-size: 20px; color: #DCE5EC; line-height: 1.55">Wat speelt er bij jullie? Vertel het ons, wij komen graag langs.</p>
 </div>
-<a href="/demo" style="position: relative; background: #B9DC3A; color: #12263F; text-decoration: none; font-weight: 700; font-size: 18px; padding: 16px 28px; border-radius: 999px">Plan een kennismaking</a>
+<a href="/demo" style="position: relative; background: #0E7C66; color: #fff; box-shadow: 0 0 0 2px #B9DC3A; text-decoration: none; font-weight: 600; font-size: 18px; padding: 16px 28px; border-radius: 999px">Plan een kennismaking</a>
 </div>
 </section>
 </main>

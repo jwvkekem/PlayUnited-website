@@ -8,15 +8,16 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Barlow:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&amp;family=Outfit:wght@300;400;500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#FBFCF7}
 a{color:#0E7C66}a:hover{color:#0a5c4c}
 input,textarea,button{font:inherit}
 .menu-breed{display:flex}
+.menu-breed a{font-size:17px}
 .menu-smal{display:none}
 .menu-smal summary{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:12px 18px;font-weight:700;color:#12263F}
-.menu-smal[open] summary{background:#12263F;color:#fff}
+.menu-smal[open] summary{background:#0E7C66;color:#fff}
 @media (max-width: 1180px){.menu-breed{display:none}.menu-smal{display:block}}
 html{scroll-padding-top:96px}
 .kopbalk{margin-bottom:-82px;background:transparent;transition:background-color .2s ease,box-shadow .2s ease}
@@ -27,7 +28,7 @@ input:focus,textarea:focus{outline:3px solid #B9DC3A;outline-offset:1px}
 </style>
 </head>
 <body>
-<div style="font-family: Barlow, system-ui, sans-serif; color: #12263F; background: #FBFCF7; overflow-x: clip">
+<div style="font-family: Inter, system-ui, sans-serif; font-size: 18px; color: #12263F; background: #FBFCF7; overflow-x: clip">
 
 <div class="kopbalk" style="position: sticky; top: 0; z-index: 50">
 <nav style="position: relative; max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px" aria-label="Hoofdmenu">
@@ -42,7 +43,7 @@ input:focus,textarea:focus{outline:3px solid #B9DC3A;outline-offset:1px}
 <a href="/hoe-het-werkt" style="color: #12263F; text-decoration: none; font-weight: 600">Hoe het werkt</a>
 <a href="/over-ons" style="color: #12263F; text-decoration: none; font-weight: 600">Over ons</a>
 <a href="/contact" aria-current="page" style="color: #0E7C66; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; text-decoration-color: #B9DC3A; font-weight: 700">Contact</a>
-<a href="/demo" style="background: #12263F; color: #fff; text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 999px">Plan een kennismaking</a>
+<a href="/demo" style="background: #0E7C66; color: #fff; text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 999px">Plan een kennismaking</a>
 </div>
 <details class="menu-smal">
 <summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menu</summary>
@@ -60,56 +61,54 @@ input:focus,textarea:focus{outline:3px solid #B9DC3A;outline-offset:1px}
 </nav>
 </div>
 <header style="position: relative; overflow: hidden; background: #E4F4EA; padding-top: 82px">
-<div aria-hidden="true" style="position: absolute; width: 520px; height: 520px; border-radius: 50%; background: #CDEBD9; right: -140px; top: -220px"></div>
-<div aria-hidden="true" style="position: absolute; width: 300px; height: 300px; border-radius: 50%; background: #E8F5BE; left: -120px; bottom: -200px"></div>
+<div aria-hidden="true" style="position: absolute; width: 420px; height: 420px; border-radius: 50%; background: #D6EFE0; right: -140px; top: -200px"></div>
 <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 36px 24px 72px; display: flex; flex-direction: column; gap: 16px">
-<span style="align-self: flex-start; background: #fff; color: #0E7C66; font-weight: 700; letter-spacing: .06em; font-size: 14px; padding: 8px 14px; border-radius: 999px">CONTACT</span>
-<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: clamp(44px, 5.6vw, 68px); line-height: 1; font-weight: 800">Vragen? We denken graag mee</h1>
-<p style="margin: 0; font-size: 20px; color: #2E4257; max-width: 660px; line-height: 1.5">Over de app, over overstappen of gewoon over hoe het bij jullie club gaat. We horen het graag.</p>
+<span style="align-self: flex-start; background: #fff; color: #0E7C66; font-weight: 700; letter-spacing: .06em; font-size: 15px; padding: 9px 16px; border-radius: 999px">CONTACT</span>
+<h1 style="margin: 0; max-width: 860px; font-family: 'Outfit', sans-serif; font-size: clamp(40px, 4.8vw, 64px); line-height: 1.1; font-weight: 400; letter-spacing: -0.02em">Vragen? We denken graag mee</h1>
+<p style="margin: 0; font-size: 21px; color: #2A3D52; max-width: 700px; line-height: 1.55">Over de app, over overstappen of gewoon over hoe het bij jullie club gaat. We horen het graag.</p>
 </div>
 </header>
 
 <main style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 96px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
 <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 16px">
-<div style="background: #0E7C66; color: #fff; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 8px; position: relative; overflow: hidden">
-<div aria-hidden="true" style="position: absolute; width: 110px; height: 110px; border-radius: 50%; background: #B9DC3A; right: -36px; bottom: -36px"></div>
-<b style="position: relative; font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 800">John Willem, Pam en Oscar</b>
-<span style="position: relative; color: #DFF2E9; line-height: 1.55; max-width: 260px">Zelf tennis- en padelspelers, en net als jullie gek op een levendige club.</span>
+<div style="background: #E4F4EA; border-radius: 24px; color: #12263F; padding: 28px; display: flex; flex-direction: column; gap: 8px">
+<b style="font-family: 'Outfit', sans-serif; font-size: 26px; font-weight: 500">John Willem, Pam en Oscar</b>
+<span style="color: #2A3D52; line-height: 1.6; max-width: 300px">Zelf tennis- en padelspelers, en net als jullie gek op een levendige club.</span>
 </div>
-<div style="background: #fff; border: 1.5px solid #E3EAE5; border-radius: 24px; padding: 22px; display: flex; gap: 16px; align-items: center">
+<div style="background: #fff; border: 1px solid #E3EAE5; border-radius: 20px; padding: 22px; display: flex; gap: 16px; align-items: center">
 <span style="flex: none; width: 48px; height: 48px; border-radius: 50%; background: #E4F4EA; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E7C66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></span>
-<div style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 18px">E-mail</b><span style="color: #4A5A6A">[E-MAILADRES]</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><b style="font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 500">E-mail</b><span style="color: #2A3D52">[E-MAILADRES]</span></div>
 </div>
-<div style="background: #fff; border: 1.5px solid #E3EAE5; border-radius: 24px; padding: 22px; display: flex; gap: 16px; align-items: center">
-<span style="flex: none; width: 48px; height: 48px; border-radius: 50%; background: #EEF7CF; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#12263F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg></span>
-<div style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 18px">Telefoon</b><span style="color: #4A5A6A">[TELEFOONNUMMER]</span></div>
+<div style="background: #fff; border: 1px solid #E3EAE5; border-radius: 20px; padding: 22px; display: flex; gap: 16px; align-items: center">
+<span style="flex: none; width: 48px; height: 48px; border-radius: 50%; background: #E4F4EA; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#12263F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 2px"><b style="font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 500">Telefoon</b><span style="color: #2A3D52">[TELEFOONNUMMER]</span></div>
 </div>
-<div style="background: #fff; border: 1.5px solid #E3EAE5; border-radius: 24px; padding: 22px; display: flex; gap: 16px; align-items: flex-start">
+<div style="background: #fff; border: 1px solid #E3EAE5; border-radius: 20px; padding: 22px; display: flex; gap: 16px; align-items: flex-start">
 <span style="flex: none; width: 48px; height: 48px; border-radius: 50%; background: #E4F4EA; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E7C66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></span>
-<div style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 18px">PlayUnited</b><span style="color: #4A5A6A; line-height: 1.5">[BEDRIJFSNAAM]<br>[ADRES]<br>KvK [NUMMER]</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><b style="font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 500">PlayUnited</b><span style="color: #2A3D52; line-height: 1.5">[BEDRIJFSNAAM]<br>[ADRES]<br>KvK [NUMMER]</span></div>
 </div>
 </div>
 
-<form name="contact" method="POST" action="/bedankt" data-netlify="true" netlify-honeypot="bot-veld" style="flex: 999 1 560px; min-width: 0; background: #fff; border: 1.5px solid #E3EAE5; border-radius: 28px; padding: 36px; display: flex; flex-direction: column; gap: 20px">
+<form name="contact" method="POST" action="/bedankt" data-netlify="true" netlify-honeypot="bot-veld" style="flex: 999 1 560px; min-width: 0; background: #fff; border: 1px solid #E3EAE5; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 20px">
 <input type="hidden" name="form-name" value="contact">
-<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 34px; font-weight: 800">Stuur ons een bericht</h2>
+<h2 style="margin: 0; font-family: 'Outfit', sans-serif; font-size: 26px; line-height: 1.25; font-weight: 500; letter-spacing: -0.01em">Stuur ons een bericht</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px">
 <label for="c-naam" style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">Je naam<input id="c-naam" name="naam" required="" autocomplete="name" style="padding: 14px 16px; border: 1.5px solid #CFDDD5; border-radius: 14px; font-size: 17px; background: #FBFCF7"></label>
 <label for="c-mail" style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">E-mailadres<input id="c-mail" name="email" type="email" required="" autocomplete="email" style="padding: 14px 16px; border: 1.5px solid #CFDDD5; border-radius: 14px; font-size: 17px; background: #FBFCF7"></label>
 </div>
-<label for="c-club" style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">Vereniging <span style="font-weight: 400; color: #4A5A6A">(niet verplicht)</span><input id="c-club" name="vereniging" autocomplete="organization" style="padding: 14px 16px; border: 1.5px solid #CFDDD5; border-radius: 14px; font-size: 17px; background: #FBFCF7"></label>
+<label for="c-club" style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">Vereniging <span style="font-weight: 400; color: #2A3D52">(niet verplicht)</span><input id="c-club" name="vereniging" autocomplete="organization" style="padding: 14px 16px; border: 1.5px solid #CFDDD5; border-radius: 14px; font-size: 17px; background: #FBFCF7"></label>
 <label for="c-bericht" style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">Je bericht<textarea id="c-bericht" name="bericht" rows="5" required="" style="padding: 14px 16px; border: 1.5px solid #CFDDD5; border-radius: 14px; font-size: 17px; resize: vertical; background: #FBFCF7"></textarea></label>
 <p style="display: none"><label>Laat dit leeg <input name="bot-veld"></label></p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
-<button type="submit" style="font-weight: 700; font-size: 18px; background: #0E7C66; color: #fff; border: 0; border-radius: 999px; padding: 16px 30px; cursor: pointer">Versturen</button>
-<span style="color: #4A5A6A; font-size: 15px">We reageren zo snel mogelijk.</span>
+<button type="submit" style="font-weight: 600; font-size: 18px; background: #0E7C66; color: #fff; border: 0; border-radius: 999px; padding: 16px 30px; cursor: pointer">Versturen</button>
+<span style="color: #2A3D52; font-size: 16px">We reageren zo snel mogelijk.</span>
 </div>
 </form>
 </main>
 
 <section style="max-width: 1200px; margin: 0 auto; padding: 24px 24px 0">
 <div style="border-top: 1.5px solid #DCE5E0; padding-top: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px">
-<a href="/" style="background: #fff; border: 1.5px solid #DCE5E0; color: #12263F; text-decoration: none; font-weight: 700; font-size: 17px; padding: 14px 24px; border-radius: 999px">← Terug naar Home</a>
+<a href="/" style="background: #fff; border: 1.5px solid #DCE5E0; color: #12263F; text-decoration: none; font-weight: 600; font-size: 18px; padding: 15px 26px; border-radius: 999px">← Terug naar Home</a>
 
 </div>
 </section>
