@@ -73,7 +73,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #B9DC3A;outline-offset
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(198px, 1fr)); gap: 16px">
 <label for="d-naam" style="display: flex; flex-direction: column; gap: 5px; font-weight: 600">Je naam<input id="d-naam" name="naam" required="" autocomplete="name" style="padding: 13px 14px; border: 1.5px solid #CFDDD5; border-radius: 13px; font-size: 15px; background: #FBFCF7"></label>
 <label for="d-club" style="display: flex; flex-direction: column; gap: 5px; font-weight: 600">Vereniging<input id="d-club" name="vereniging" required="" autocomplete="organization" style="padding: 13px 14px; border: 1.5px solid #CFDDD5; border-radius: 13px; font-size: 15px; background: #FBFCF7"></label>
-<label for="d-functie" style="display: flex; flex-direction: column; gap: 5px; font-weight: 600">Je rol bij de vereniging<input id="d-functie" name="functie" placeholder="Bijvoorbeeld voorzitter of commissielid" style="padding: 13px 14px; border: 1.5px solid #CFDDD5; border-radius: 13px; font-size: 15px; background: #FBFCF7"></label>
+<label for="d-functie" style="display: flex; flex-direction: column; gap: 5px; font-weight: 600">Je rol bij de vereniging<input id="d-functie" name="functie" placeholder="Bijv. voorzitter of secretaris" style="padding: 13px 14px; border: 1.5px solid #CFDDD5; border-radius: 13px; font-size: 15px; background: #FBFCF7"></label>
 <label for="d-leden" style="display: flex; flex-direction: column; gap: 5px; font-weight: 600">Aantal leden<select id="d-leden" name="leden" style="padding: 13px 14px; border: 1.5px solid #CFDDD5; border-radius: 13px; font-size: 15px; background: #FBFCF7"><option>Tot 150</option><option>150 tot 400</option><option>400 tot 800</option><option>Meer dan 800</option></select></label>
 <label for="d-mail" style="display: flex; flex-direction: column; gap: 5px; font-weight: 600">E-mailadres<input id="d-mail" name="email" type="email" required="" autocomplete="email" style="padding: 13px 14px; border: 1.5px solid #CFDDD5; border-radius: 13px; font-size: 15px; background: #FBFCF7"></label>
 <label for="d-tel" style="display: flex; flex-direction: column; gap: 5px; font-weight: 600">Telefoon <span style="font-weight: 400; color: #2A3D52">(niet verplicht)</span><input id="d-tel" name="telefoon" type="tel" autocomplete="tel" style="padding: 13px 14px; border: 1.5px solid #CFDDD5; border-radius: 13px; font-size: 15px; background: #FBFCF7"></label>
@@ -108,10 +108,9 @@ input:focus,select:focus,textarea:focus{outline:3px solid #B9DC3A;outline-offset
 <span style="color: #2A3D52; line-height: 1.55">Bijvoorbeeld de vrijwilliger die veel oppakt en organiseert. Die ziet het snelst wat er makkelijker kan.</span>
 </div>
 <div style="background: #fff; border: 1px solid #E3EAE5; border-radius: 18px; padding: 25px; display: flex; flex-direction: column; gap: 10px">
-<b style="font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 500">Liever eerst even bellen?</b>
-<span style="display: flex; gap: 11px; align-items: center"><span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #E4F4EA; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E7C66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg></span><span style="color: #2A3D52">[TELEFOONNUMMER]</span></span>
-<span style="display: flex; gap: 11px; align-items: center"><span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #E4F4EA; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E7C66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></span><span style="color: #2A3D52">[E-MAILADRES]</span></span>
-<span style="color: #2A3D52; font-size: 14px; line-height: 1.5; margin-top: 4px">[BEDRIJFSNAAM] · [ADRES] · KvK [NUMMER]</span>
+<b style="font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 500">Liever eerst iets vragen?</b>
+<span style="display: flex; gap: 11px; align-items: center"><span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #E4F4EA; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E7C66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></span><a href="mailto:info@play-united.nl" style="color: #0E7C66; font-weight: 600; text-decoration: underline; text-underline-offset: 3px">info@play-united.nl</a></span>
+<span style="color: #2A3D52; font-size: 14px; line-height: 1.5; margin-top: 4px">People Count · KvK 77140222</span>
 </div>
 </aside>
 </main>
@@ -127,6 +126,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #B9DC3A;outline-offset
 <div style="max-width: 1080px; margin: 0 auto; padding: 32px 22px; display: flex; flex-wrap: wrap; gap: 14px 29px; align-items: center">
 <span style="display: flex; flex-direction: column; gap: 2px; margin-right: auto"><b style="font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 19px; color: #fff; letter-spacing: .03em">PLAYUNITED</b><span style="font-size: 14px">Wij verbinden leden</span></span>
 <a href="/" style="color: #fff">Home</a>
+<a href="/fact-sheet" style="color: #fff">Fact sheet</a>
 <span>play-united.nl</span>
 </div>
 </footer>

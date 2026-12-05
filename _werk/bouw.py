@@ -23,6 +23,8 @@ PAGINAS = {
                     "Hoe PlayUnited werkt: van ik wil spelen tot medespelers, activiteit, baan en iets terugdoen voor de club."),
     "OverOns.dc.html": ("over-ons.html", "Over ons – PlayUnited",
                         "Wij zijn John Willem, Pam en Oscar en spelen zelf tennis en padel. PlayUnited is ontstaan bij DDH in Zwijndrecht."),
+    "Apps.dc.html": ("fact-sheet.html", "Fact sheet: welke app doet wat? – PlayUnited",
+                     "De KNLTB ClubApp, Meet & Play, Playtomic en PlayUnited naast elkaar: wat doet welke app, en voor wie?"),
     "Demo.dc.html": ("demo.html", "Plan een kennismaking – PlayUnited",
                      "Plan een kennismaking met PlayUnited. Wij komen graag bij jullie op de club langs en laten zien hoe het werkt."),
 }
