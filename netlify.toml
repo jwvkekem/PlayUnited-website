@@ -16,6 +16,19 @@
   status = 301
   force = true
 
+# Contact is samengevoegd met Plan een kennismaking (S-71a).
+[[redirects]]
+  from = "/contact"
+  to = "/demo"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact.html"
+  to = "/demo"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]

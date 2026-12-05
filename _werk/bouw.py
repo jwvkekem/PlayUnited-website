@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Zet de canvas-pagina's (.dc.html) om naar gewone webpagina's voor Netlify.
 
-Gebruik: python3 bouw.py <map met Main/Demo/Contact.dc.html> <doelmap>
+Gebruik: python3 bouw.py <map met de .dc.html-bestanden> <doelmap>
 """
 import re
 import sys
@@ -12,9 +12,9 @@ doel = Path(sys.argv[2])
 
 PAGINAS = {
     "Main.dc.html": ("index.html", "PlayUnited – Samen spelen, samen club",
-                     "Wij verbinden leden. PlayUnited helpt tennis- en padelverenigingen: leden vinden nieuwe spelers en spelen samen, de vereniging houdt de regie en de organisatie gaat zoveel mogelijk automatisch."),
+                     "Wij verbinden leden. Leden vinden makkelijk medespelers op hun niveau, en de organisatie loopt grotendeels vanzelf. Voor tennis- en padelverenigingen."),
     "Waarom.dc.html": ("waarom.html", "Waarom PlayUnited",
-                       "Het clubgevoel is niet weg. Het zit in tientallen appgroepjes, en niet iedereen zit erin. Waarom PlayUnited."),
+                       "Het clubgevoel terug op jullie club. Leden spelen steeds vaker in hun eigen groepje. Zo zorgen jullie dat iedereen weer aansluiting vindt."),
     "Herken.dc.html": ("herken.html", "Herken je dit? – PlayUnited",
                        "Negen dingen waar besturen van tennis- en padelverenigingen over vertellen, en hoe PlayUnited helpt."),
     "Waarvoor.dc.html": ("waar-we-voor-staan.html", "Waar we voor staan – PlayUnited",
@@ -25,8 +25,6 @@ PAGINAS = {
                         "Wij zijn John Willem, Pam en Oscar en spelen zelf tennis en padel. PlayUnited is ontstaan bij DDH in Zwijndrecht."),
     "Demo.dc.html": ("demo.html", "Plan een kennismaking – PlayUnited",
                      "Plan een kennismaking met PlayUnited. Wij komen graag bij jullie op de club langs en laten zien hoe het werkt."),
-    "Contact.dc.html": ("contact.html", "Contact – PlayUnited",
-                        "Vragen over PlayUnited? Neem contact op met John Willem, Pam en Oscar."),
 }
 
 
@@ -52,14 +50,14 @@ def esc(t: str) -> str:
 
 
 KAART_CSS = """
-.kaart{text-align:left;cursor:pointer;background:#fff;color:#12263F;border:1px solid #E3EAE5;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px;min-height:230px;font:inherit}
+.kaart{text-align:left;cursor:pointer;background:#fff;color:#12263F;border:1px solid #E3EAE5;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:9px;min-height:207px;font:inherit}
 .kaart[aria-pressed="true"]{background:#E4F4EA;border:1.5px solid #0E7C66}
-.kaart .label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;letter-spacing:.06em}
+.kaart .label{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;letter-spacing:.06em}
 .kaart .label-uit{color:#56687A}
 .kaart .label-aan{color:#0E7C66}
-.kaart .rondje{width:16px;height:16px;border-radius:50%;border:2px solid #8A9BAA}
-.kaart b{font-family:'Outfit',sans-serif;font-size:22px;line-height:1.3;font-weight:500}
-.kaart .tekst{font-size:17px;line-height:1.6;color:#2A3D52}
+.kaart .rondje{width:14px;height:14px;border-radius:50%;border:2px solid #8A9BAA}
+.kaart b{font-family:'Outfit',sans-serif;font-size:20px;line-height:1.3;font-weight:500}
+.kaart .tekst{font-size:15px;line-height:1.6;color:#2A3D52}
 .kaart[aria-pressed="true"] .label-uit,.kaart[aria-pressed="true"] .zin{display:none}
 .kaart[aria-pressed="false"] .label-aan,.kaart[aria-pressed="false"] .hulp{display:none}
 .kaart:focus-visible{outline:3px solid #0E7C66;outline-offset:3px}
@@ -114,7 +112,7 @@ def pagina(naam: str) -> str:
         extra_css, extra_js = KAART_CSS, KAART_JS
     # formulieren: na versturen naar de bedankpagina
     inhoud = inhoud.replace('<form name="demo" method="POST"', '<form name="demo" method="POST" action="/bedankt"')
-    inhoud = inhoud.replace('<form name="contact" method="POST"', '<form name="contact" method="POST" action="/bedankt"')
+    inhoud = inhoud.replace('class="kopbalk{{ balkVast }}"', 'class="kopbalk"')
     inhoud = links(inhoud)
     assert "{{" not in inhoud and "<sc-" not in inhoud, f"nog canvas-code in {naam}"
     if extra_css:
@@ -145,8 +143,8 @@ for naam, (uitnaam, _t, _o) in PAGINAS.items():
     print("geschreven:", uitnaam)
 
 
-# Bedankpagina: zelfde kop en voet als Contact, eigen tekst
-_c = (doel / "contact.html").read_text(encoding="utf-8")
+# Bedankpagina: zelfde kop en voet als Plan een kennismaking, eigen tekst
+_c = (doel / "demo.html").read_text(encoding="utf-8")
 _kop = _c[:_c.index("</head>")]
 _kop = re.sub(r"<title>.*?</title>", "<title>Bedankt – PlayUnited</title>", _kop)
 _kop = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Bedankt voor je bericht aan PlayUnited.">', _kop)
@@ -154,13 +152,13 @@ _nav = re.search(r'(<div class="kopbalk".*?<header [^>]*>(?:\s*<div aria-hidden=
 _voet = re.search(r"(<footer .*?</footer>)", _c, re.S).group(1)
 (doel / "bedankt.html").write_text(f"""{_kop}</head>
 <body>
-<div style="font-family: Inter, system-ui, sans-serif; font-size: 18px; color: #12263F; background: #FBFCF7; overflow-x: clip; min-height: 100vh; display: flex; flex-direction: column">
+<div style="font-family: Inter, system-ui, sans-serif; font-size: 16px; color: #12263F; background: #FBFCF7; overflow-x: clip; min-height: 100vh; display: flex; flex-direction: column">
 {_nav}
-<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 48px 24px 96px; display: flex; flex-direction: column; gap: 18px; width: 100%; box-sizing: border-box">
-<span style="align-self: flex-start; background: #fff; color: #0E7C66; font-weight: 700; letter-spacing: .06em; font-size: 15px; padding: 9px 16px; border-radius: 999px">BEDANKT</span>
-<h1 style="margin: 0; font-family: 'Outfit', sans-serif; font-size: clamp(40px, 4.8vw, 64px); line-height: 1.1; font-weight: 400; letter-spacing: -0.02em">Fijn, we hebben je bericht</h1>
-<p style="margin: 0; font-size: 21px; color: #2A3D52; max-width: 700px; line-height: 1.55">We nemen zo snel mogelijk contact met je op. Tot die tijd: zet de koffie maar vast klaar.</p>
-<a href="/" style="align-self: flex-start; background: #0E7C66; color: #fff; text-decoration: none; font-weight: 600; font-size: 18px; padding: 16px 28px; border-radius: 999px">← Terug naar Home</a>
+<div style="position: relative; max-width: 1080px; margin: 0 auto; padding: 32px 22px 65px; display: flex; flex-direction: column; gap: 14px; width: 100%">
+<span style="align-self: flex-start; background: #fff; color: #0E7C66; font-weight: 700; letter-spacing: .06em; font-size: 14px; padding: 8px 14px; border-radius: 999px">BEDANKT</span>
+<h1 style="margin: 0; font-family: 'Outfit', sans-serif; font-size: clamp(36px, 4.32vw, 58px); line-height: 1.1; font-weight: 400; letter-spacing: -0.02em">Fijn, we hebben je bericht</h1>
+<p style="margin: 0; font-size: 19px; color: #2A3D52; max-width: 630px; line-height: 1.55">We nemen zo snel mogelijk contact met je op. Tot die tijd: zet de koffie maar vast klaar.</p>
+<a href="/" style="align-self: flex-start; background: #0E7C66; color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; padding: 14px 25px; border-radius: 999px">← Terug naar Home</a>
 </div>
 </header>
 <div style="flex: 1"></div>
