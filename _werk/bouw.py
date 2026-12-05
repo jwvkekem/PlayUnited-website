@@ -58,7 +58,7 @@ KAART_CSS = """
 .kaart .label-uit{color:#56687A}
 .kaart .label-aan{color:#0E7C66}
 .kaart .rondje{width:14px;height:14px;border-radius:50%;border:2px solid #8A9BAA}
-.kaart b{font-family:'Outfit',sans-serif;font-size:20px;line-height:1.3;font-weight:500}
+.kaart b{font-family:'Outfit',sans-serif;font-size:20px;line-height:1.3;font-weight:400}
 .kaart .tekst{font-size:15px;line-height:1.6;color:#2A3D52}
 .kaart[aria-pressed="true"] .label-uit,.kaart[aria-pressed="true"] .zin{display:none}
 .kaart[aria-pressed="false"] .label-aan,.kaart[aria-pressed="false"] .hulp{display:none}
@@ -158,7 +158,7 @@ _voet = re.search(r"(<footer .*?</footer>)", _c, re.S).group(1)
 {_nav}
 <div style="position: relative; max-width: 1080px; margin: 0 auto; padding: 32px 22px 65px; display: flex; flex-direction: column; gap: 14px; width: 100%">
 <span style="align-self: flex-start; background: #fff; color: #0E7C66; font-weight: 700; letter-spacing: .06em; font-size: 14px; padding: 8px 14px; border-radius: 999px">BEDANKT</span>
-<h1 style="margin: 0; font-family: 'Outfit', sans-serif; font-size: clamp(36px, 4.32vw, 58px); line-height: 1.1; font-weight: 400; letter-spacing: -0.02em">Fijn, we hebben je bericht</h1>
+<h1 style="margin: 0; font-family: 'Outfit', sans-serif; font-size: clamp(36px, 4.32vw, 58px); line-height: 1.1; font-weight: 300; letter-spacing: -0.02em">Fijn, we hebben je bericht</h1>
 <p style="margin: 0; font-size: 19px; color: #2A3D52; max-width: 630px; line-height: 1.55">We nemen zo snel mogelijk contact met je op. Tot die tijd: zet de koffie maar vast klaar.</p>
 <a href="/" style="align-self: flex-start; background: #0E7C66; color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; padding: 14px 25px; border-radius: 999px">← Terug naar Home</a>
 </div>
