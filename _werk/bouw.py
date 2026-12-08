@@ -96,6 +96,7 @@ def kaarten_html(kaarten) -> str:
 
 # Films op Hoe het werkt (S-109a): knoppen met data-film openen een pop-up met een staande video.
 # De bestanden staan in /films (mp4 + -poster.jpg). Pas laden als iemand op een film tikt.
+# Nieuwe versie van de films: bestanden in films/ vervangen en ?v=… in FILM_JS ophogen (anders speelt de browser nog een dag de oude).
 FILM_CSS = """
 [data-film]:hover{border-color:#0E7C66 !important}
 [data-film]:focus-visible{outline:3px solid #0E7C66;outline-offset:3px}
@@ -123,7 +124,7 @@ FILM_JS = """<script>
     k.addEventListener('click',function(){
       var n=k.getAttribute('data-film');terug=k;
       titel.textContent=k.querySelector('span:nth-of-type(2)').textContent;
-      v.poster='/films/'+n+'-poster.jpg';v.src='/films/'+n+'.mp4';
+      v.poster='/films/'+n+'-poster.jpg?v=3';v.src='/films/'+n+'.mp4?v=3';
       pop.showModal();var p=v.play();if(p&&p.catch)p.catch(function(){});
     });
   });
