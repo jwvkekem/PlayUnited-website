@@ -93,6 +93,46 @@ def kaarten_html(kaarten) -> str:
     return "\n".join(regels)
 
 
+
+# Films op Hoe het werkt (S-109a): knoppen met data-film openen een pop-up met een staande video.
+# De bestanden staan in /films (mp4 + -poster.jpg). Pas laden als iemand op een film tikt.
+FILM_CSS = """
+[data-film]:hover{border-color:#0E7C66 !important}
+[data-film]:focus-visible{outline:3px solid #0E7C66;outline-offset:3px}
+.filmpop{border:0;padding:0;background:transparent;max-width:none;max-height:none;overflow:visible}
+.filmpop::backdrop{background:rgba(18,38,63,.82)}
+.filmpop .film-binnen{display:flex;flex-direction:column;align-items:center;gap:12px}
+.filmpop .film-balk{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#fff}
+.filmpop .film-titel{font-family:'Outfit',sans-serif;font-weight:400;font-size:17px;line-height:1.3}
+.filmpop .film-sluit{background:#fff;color:#12263F;border:0;border-radius:999px;padding:9px 16px;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.filmpop .film-sluit:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.filmpop video{display:block;height:min(80vh,calc((100vw - 32px) * 16 / 9));aspect-ratio:9/16;width:auto;max-width:calc(100vw - 32px);border-radius:18px;background:#12263F}
+"""
+FILM_HTML = """<dialog class="filmpop" aria-label="Film">
+<div class="film-binnen">
+<div class="film-balk"><span class="film-titel"></span><button type="button" class="film-sluit">Sluiten ✕</button></div>
+<video controls playsinline preload="none"></video>
+</div>
+</dialog>"""
+FILM_JS = """<script>
+(function(){
+  var pop=document.querySelector('.filmpop');if(!pop)return;
+  var v=pop.querySelector('video'),titel=pop.querySelector('.film-titel'),terug=null;
+  function stop(){v.pause();v.removeAttribute('src');v.load();}
+  document.querySelectorAll('[data-film]').forEach(function(k){
+    k.addEventListener('click',function(){
+      var n=k.getAttribute('data-film');terug=k;
+      titel.textContent=k.querySelector('span:nth-of-type(2)').textContent;
+      v.poster='/films/'+n+'-poster.jpg';v.src='/films/'+n+'.mp4';
+      pop.showModal();var p=v.play();if(p&&p.catch)p.catch(function(){});
+    });
+  });
+  pop.querySelector('.film-sluit').addEventListener('click',function(){pop.close();});
+  pop.addEventListener('click',function(e){if(e.target===pop)pop.close();});
+  pop.addEventListener('close',function(){stop();if(terug)terug.focus();});
+})();
+</script>"""
+
 BALK_JS = """<script>
 (function(){var b=document.querySelector('.kopbalk');if(!b)return;function z(){b.classList.toggle('vast',window.scrollY>4)}z();window.addEventListener('scroll',z,{passive:true})})();
 </script>"""
@@ -112,6 +152,10 @@ def pagina(naam: str) -> str:
         inhoud, n2 = re.subn(r'<span style="([^"]*)">\{\{ zin \}\}</span>', r'<span id="herken-zin" style="\1" aria-live="polite">Bij elke kaart zie je meteen hoe PlayUnited helpt.</span>', inhoud)
         assert n1 == 1 and n2 == 1, "kop of zin van Herken niet gevonden"
         extra_css, extra_js = KAART_CSS, KAART_JS
+    if "data-film=" in inhoud:
+        extra_css += FILM_CSS
+        inhoud = inhoud + "\n" + FILM_HTML
+        extra_js += FILM_JS
     # formulieren: na versturen naar de bedankpagina
     inhoud = inhoud.replace('<form name="demo" method="POST"', '<form name="demo" method="POST" action="/bedankt"')
     inhoud = inhoud.replace('class="kopbalk{{ balkVast }}"', 'class="kopbalk"')

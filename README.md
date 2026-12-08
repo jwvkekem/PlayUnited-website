@@ -8,6 +8,7 @@ De website van PlayUnited voor besturen van tennis- en padelverenigingen. Los va
 - `contact.html` – Contact (formulier "contact")
 - `bedankt.html` – na het versturen van een formulier
 - `favicon.svg` – het PlayUnited-logo (zelfde als in de app)
+- `films/` – de vier films voor "Kijk even mee" op Hoe het werkt (mp4 + startbeeld `-poster.jpg`). Op het canvas zijn het knoppen met `data-film="<naam>"`; het bouwscript zet er een pop-up bij. Een nieuwe versie van een film: het bestand hier vervangen (zelfde naam).
 
 ## Waar komt het vandaan
 Het ontwerp staat op het canvas "Website PlayUnited" in Claude Design. Daar wordt gewerkt; deze pagina's worden daaruit gemaakt. Pas teksten dus op het canvas aan, niet alleen hier, anders gaan ze bij de volgende keer verloren.

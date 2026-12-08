@@ -26,6 +26,17 @@ html{scroll-padding-top:86px}
 .kopbalk.vast{background:#E4F4EA;box-shadow:0 1px 0 rgba(18,38,63,.08)}
 .kopbalk nav{min-height:74px;box-sizing:border-box}
 .menu-smal > div{max-height:calc(100vh - 99px);overflow:auto}
+
+[data-film]:hover{border-color:#0E7C66 !important}
+[data-film]:focus-visible{outline:3px solid #0E7C66;outline-offset:3px}
+.filmpop{border:0;padding:0;background:transparent;max-width:none;max-height:none;overflow:visible}
+.filmpop::backdrop{background:rgba(18,38,63,.82)}
+.filmpop .film-binnen{display:flex;flex-direction:column;align-items:center;gap:12px}
+.filmpop .film-balk{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#fff}
+.filmpop .film-titel{font-family:'Outfit',sans-serif;font-weight:400;font-size:17px;line-height:1.3}
+.filmpop .film-sluit{background:#fff;color:#12263F;border:0;border-radius:999px;padding:9px 16px;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.filmpop .film-sluit:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.filmpop video{display:block;height:min(80vh,calc((100vw - 32px) * 16 / 9));aspect-ratio:9/16;width:auto;max-width:calc(100vw - 32px);border-radius:18px;background:#12263F}
 </style>
 </head>
 <body>
@@ -86,10 +97,10 @@ html{scroll-padding-top:86px}
 <div style="display: flex; flex-direction: column; gap: 13px">
 <h3 style="margin: 0; font-family: 'Outfit', sans-serif; font-size: 23px; line-height: 1.25; font-weight: 400; letter-spacing: -0.01em">Kijk even mee</h3>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 13px">
-<div style="aspect-ratio: 16 / 10; background: #fff; color: #12263F; border: 1px solid #E3EAE5; border-radius: 18px; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 9px; padding: 18px; box-sizing: border-box"><span style="background: #E4F4EA; color: #0E7C66; font-size: 13px; font-weight: 600; padding: 4px 11px; border-radius: 899px">Binnenkort</span><span style="font-family: 'Outfit', sans-serif; font-size: 18px; line-height: 1.3; font-weight: 400">Van “met wie?” naar een volle baan</span></div>
-<div style="aspect-ratio: 16 / 10; background: #fff; color: #12263F; border: 1px solid #E3EAE5; border-radius: 18px; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 9px; padding: 18px; box-sizing: border-box"><span style="background: #E4F4EA; color: #0E7C66; font-size: 13px; font-weight: 600; padding: 4px 11px; border-radius: 899px">Binnenkort</span><span style="font-family: 'Outfit', sans-serif; font-size: 18px; line-height: 1.3; font-weight: 400">Het nieuwe lid speelt zijn eerste partij</span></div>
-<div style="aspect-ratio: 16 / 10; background: #fff; color: #12263F; border: 1px solid #E3EAE5; border-radius: 18px; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 9px; padding: 18px; box-sizing: border-box"><span style="background: #E4F4EA; color: #0E7C66; font-size: 13px; font-weight: 600; padding: 4px 11px; border-radius: 899px">Binnenkort</span><span style="font-family: 'Outfit', sans-serif; font-size: 18px; line-height: 1.3; font-weight: 400">De ladder: elke periode nieuwe tegenstanders</span></div>
-<div style="aspect-ratio: 16 / 10; background: #fff; color: #12263F; border: 1px solid #E3EAE5; border-radius: 18px; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 9px; padding: 18px; box-sizing: border-box"><span style="background: #E4F4EA; color: #0E7C66; font-size: 13px; font-weight: 600; padding: 4px 11px; border-radius: 899px">Binnenkort</span><span style="font-family: 'Outfit', sans-serif; font-size: 18px; line-height: 1.3; font-weight: 400">De bardienst rond, zonder nabellen</span></div>
+<button type="button" data-film="film-1-met-wie-naar-volle-baan" aria-label="Bekijk de film: Van “met wie?” naar een volle baan (37 seconden)" style="aspect-ratio: 16 / 10; background: #fff; color: #12263F; border: 1px solid #E3EAE5; border-radius: 18px; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 9px; padding: 18px; box-sizing: border-box; cursor: pointer; text-align: left; font: inherit; width: 100%"><span aria-hidden="true" style="width: 46px; height: 46px; border-radius: 50%; background: #0E7C66; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"></path></svg></span><span style="font-family: 'Outfit', sans-serif; font-size: 18px; line-height: 1.3; font-weight: 400">Van “met wie?” naar een volle baan</span><span style="color: #56687A; font-size: 14px">37 sec</span></button>
+<button type="button" data-film="film-2-nieuw-lid-eerste-partij" aria-label="Bekijk de film: Het nieuwe lid speelt zijn eerste partij (37 seconden)" style="aspect-ratio: 16 / 10; background: #fff; color: #12263F; border: 1px solid #E3EAE5; border-radius: 18px; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 9px; padding: 18px; box-sizing: border-box; cursor: pointer; text-align: left; font: inherit; width: 100%"><span aria-hidden="true" style="width: 46px; height: 46px; border-radius: 50%; background: #0E7C66; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"></path></svg></span><span style="font-family: 'Outfit', sans-serif; font-size: 18px; line-height: 1.3; font-weight: 400">Het nieuwe lid speelt zijn eerste partij</span><span style="color: #56687A; font-size: 14px">37 sec</span></button>
+<button type="button" data-film="film-3-ladder-nieuwe-tegenstanders" aria-label="Bekijk de film: De ladder: elke periode nieuwe tegenstanders (41 seconden)" style="aspect-ratio: 16 / 10; background: #fff; color: #12263F; border: 1px solid #E3EAE5; border-radius: 18px; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 9px; padding: 18px; box-sizing: border-box; cursor: pointer; text-align: left; font: inherit; width: 100%"><span aria-hidden="true" style="width: 46px; height: 46px; border-radius: 50%; background: #0E7C66; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"></path></svg></span><span style="font-family: 'Outfit', sans-serif; font-size: 18px; line-height: 1.3; font-weight: 400">De ladder: elke periode nieuwe tegenstanders</span><span style="color: #56687A; font-size: 14px">41 sec</span></button>
+<button type="button" data-film="film-4-bardienst-zonder-nabellen" aria-label="Bekijk de film: De bardienst rond, zonder nabellen (42 seconden)" style="aspect-ratio: 16 / 10; background: #fff; color: #12263F; border: 1px solid #E3EAE5; border-radius: 18px; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 9px; padding: 18px; box-sizing: border-box; cursor: pointer; text-align: left; font: inherit; width: 100%"><span aria-hidden="true" style="width: 46px; height: 46px; border-radius: 50%; background: #0E7C66; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"></path></svg></span><span style="font-family: 'Outfit', sans-serif; font-size: 18px; line-height: 1.3; font-weight: 400">De bardienst rond, zonder nabellen</span><span style="color: #56687A; font-size: 14px">42 sec</span></button>
 </div>
 </div>
 </div>
@@ -133,7 +144,30 @@ html{scroll-padding-top:86px}
 </div>
 </footer>
 </div>
-
+<dialog class="filmpop" aria-label="Film">
+<div class="film-binnen">
+<div class="film-balk"><span class="film-titel"></span><button type="button" class="film-sluit">Sluiten ✕</button></div>
+<video controls playsinline preload="none"></video>
+</div>
+</dialog>
+<script>
+(function(){
+  var pop=document.querySelector('.filmpop');if(!pop)return;
+  var v=pop.querySelector('video'),titel=pop.querySelector('.film-titel'),terug=null;
+  function stop(){v.pause();v.removeAttribute('src');v.load();}
+  document.querySelectorAll('[data-film]').forEach(function(k){
+    k.addEventListener('click',function(){
+      var n=k.getAttribute('data-film');terug=k;
+      titel.textContent=k.querySelector('span:nth-of-type(2)').textContent;
+      v.poster='/films/'+n+'-poster.jpg';v.src='/films/'+n+'.mp4';
+      pop.showModal();var p=v.play();if(p&&p.catch)p.catch(function(){});
+    });
+  });
+  pop.querySelector('.film-sluit').addEventListener('click',function(){pop.close();});
+  pop.addEventListener('click',function(e){if(e.target===pop)pop.close();});
+  pop.addEventListener('close',function(){stop();if(terug)terug.focus();});
+})();
+</script>
 <script>
 (function(){var b=document.querySelector('.kopbalk');if(!b)return;function z(){b.classList.toggle('vast',window.scrollY>4)}z();window.addEventListener('scroll',z,{passive:true})})();
 </script>
