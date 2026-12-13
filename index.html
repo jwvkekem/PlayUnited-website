@@ -18,6 +18,11 @@ a{color:#0E7C66}a:hover{color:#0a5c4c}
 .m-knop:hover{transform:translateY(-2px) rotate(-1deg);color:#fff}
 .m-pop{animation:m-pop .5s cubic-bezier(.2,1.4,.4,1) both}
 .m-bal{animation:m-stuiter 2.8s .4s both}
+.m-schaduw{animation:m-schaduw 2.8s .4s both}
+@keyframes m-schaduw{0%{transform:translateX(170px) scale(0.4);opacity:0.15;animation-timing-function:ease-in}36%{transform:translateX(104px) scale(1.0);opacity:1.0;animation-timing-function:ease-out}51%{transform:translateX(68px) scale(0.7);opacity:0.57;animation-timing-function:ease-in}66%{transform:translateX(40px) scale(1.0);opacity:1.0;animation-timing-function:ease-out}76%{transform:translateX(24px) scale(0.88);opacity:0.84;animation-timing-function:ease-in}86%{transform:translateX(10px) scale(1.0);opacity:1.0;animation-timing-function:ease-out}92%{transform:translateX(5px) scale(0.97);opacity:0.95;animation-timing-function:ease-in}97%{transform:translateX(1px) scale(1.0);opacity:1.0;animation-timing-function:ease-out}100%{transform:translateX(0px) scale(1.0);opacity:1.0}}
+.m-weg{animation:m-uit .3s 2.7s both}
+.m-komt{animation:m-in .35s 2.95s both}
+.m-ik{animation:m-pop .5s 2.7s cubic-bezier(.2,1.4,.4,1) both}
 .m-band{animation:m-loop 46s linear infinite}
 @keyframes m-pop{from{opacity:0;transform:translateY(18px) scale(.9)}to{opacity:1;transform:none}}
 @keyframes m-stuiter{0%{transform:translate(170px,-760px) rotate(220deg);animation-timing-function:ease-in}36%{transform:translate(104px,0px) rotate(130deg);animation-timing-function:ease-out}51%{transform:translate(68px,-150px) rotate(88deg);animation-timing-function:ease-in}66%{transform:translate(40px,0px) rotate(52deg);animation-timing-function:ease-out}76%{transform:translate(24px,-58px) rotate(32deg);animation-timing-function:ease-in}86%{transform:translate(10px,0px) rotate(14deg);animation-timing-function:ease-out}92%{transform:translate(5px,-16px) rotate(7deg);animation-timing-function:ease-in}97%{transform:translate(1px,0px) rotate(2deg);animation-timing-function:ease-out}100%{transform:translate(0px,0px) rotate(0deg)}}
@@ -34,7 +39,7 @@ a{color:#0E7C66}a:hover{color:#0a5c4c}
 @keyframes m-pijl{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
 @keyframes m-tril{0%{transform:none}25%{transform:scale(1.1) rotate(-3deg)}50%{transform:scale(.97) rotate(2deg)}75%{transform:scale(1.04) rotate(-1deg)}100%{transform:none}}
 @keyframes m-loop{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion: reduce){.m-pop,.m-bal,.m-band,.m-in,.m-pijl,.m-pijlkop,.m-tril{animation:none}.m-uit,.m-vinger{animation:none;opacity:0}}
+@media (prefers-reduced-motion: reduce){.m-pop,.m-bal,.m-band,.m-in,.m-pijl,.m-pijlkop,.m-tril{animation:none}.m-uit,.m-vinger,.m-weg{animation:none;opacity:0}.m-schaduw,.m-komt,.m-ik{animation:none}}
 @media (max-width: 600px){.m-pijlsvg{transform:rotate(68deg);margin:70px 0 0 -30px !important}.m-actietekst{margin-top:0 !important}}
 @media (max-width: 900px){.m-menu{display:none !important}.m-twee{flex-direction:column !important;align-items:stretch !important}.m-chatvak{align-self:center}}
 </style>
@@ -81,7 +86,7 @@ a{color:#0E7C66}a:hover{color:#0a5c4c}
 <text font-size="6.600" font-weight="700" letter-spacing=".1"><textPath href="#m-bal-tekst" startOffset="50%" text-anchor="middle">clubuitdagingen</textPath></text>
 </g>
 </svg>
-<span aria-hidden="true" style="display: block; width: 86px; height: 8px; margin: 0 auto; border-radius: 50%; background: rgba(18,38,63,.16)"></span>
+<span class="m-schaduw" aria-hidden="true" style="display: block; width: 86px; height: 8px; margin: 0 auto; border-radius: 50%; background: rgba(18,38,63,.16)"></span>
 </a>
 <svg class="m-pijlsvg" aria-hidden="true" width="104" height="84" viewBox="0 0 104 84" fill="none" stroke="#0E7C66" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin: 0 2px 16px -6px"><path class="m-pijl" pathLength="100" d="M6 30 C 26 4, 66 6, 92 54"></path><path class="m-pijlkop" d="M92 54 L76 46 M92 54 L95 36"></path></svg>
 <div class="m-actietekst" style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start; margin-top: 22px">
@@ -100,13 +105,14 @@ a{color:#0E7C66}a:hover{color:#0a5c4c}
 </div>
 <div style="margin: 0 11px; background: #fff; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 10px; font-weight: 700; letter-spacing: .06em; color: #0E7C66">SPEEL MEE</span>
-<b style="font-size: 14px; line-height: 1.3">3 leden op jouw niveau kunnen donderdag om 19:30</b>
+<span style="position: relative; display: block"><b class="m-weg" style="display: block; font-size: 14px; line-height: 1.3">3 leden op jouw niveau kunnen donderdag om 19:30</b><b class="m-komt" style="position: absolute; left: 0; top: 0; font-size: 14px; line-height: 1.3; color: #0E7C66">Compleet! Baan 3 gereserveerd.</b></span>
 <div style="display: flex; gap: 4px">
 <span style="width: 25px; height: 25px; border-radius: 50%; background: #0E7C66; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff">MK</span>
 <span style="width: 25px; height: 25px; border-radius: 50%; background: #9ED9BE; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">AS</span>
 <span style="width: 25px; height: 25px; border-radius: 50%; background: #CDEBD9; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">RB</span>
+<span class="m-ik" style="width: 25px; height: 25px; border-radius: 50%; background: #12263F; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff">IK</span>
 </div>
-<span style="position: relative; align-self: flex-start; display: inline-flex"><span class="m-druk" style="background: #0E7C66; color: #fff; font-size: 12px; font-weight: 700; padding: 6px 13px; border-radius: 899px">Ik doe mee</span><span class="m-vinger" style="position: absolute; left: 30px; top: 0; width: 28px; height: 28px; border-radius: 50%; background: rgba(18,38,63,.32); border: 2px solid #fff; box-sizing: border-box"></span></span>
+<span style="position: relative; align-self: flex-start; display: inline-flex"><span class="m-druk" style="background: #0E7C66; color: #fff; font-size: 12px; font-weight: 700; padding: 6px 13px; border-radius: 899px">Ik doe mee</span><span class="m-komt" aria-hidden="true" style="position: absolute; left: 0; top: 0; white-space: nowrap; background: #E4F4EA; color: #0E7C66; font-size: 12px; font-weight: 700; padding: 6px 13px; border-radius: 899px">✓ Ik doe mee</span><span class="m-vinger" style="position: absolute; left: 30px; top: 0; width: 28px; height: 28px; border-radius: 50%; background: rgba(18,38,63,.32); border: 2px solid #fff; box-sizing: border-box"></span></span>
 </div>
 <div style="margin: 0 11px; background: #fff; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 4px">
 <span style="font-size: 10px; font-weight: 700; letter-spacing: .06em; color: #0E7C66">LADDER</span>
