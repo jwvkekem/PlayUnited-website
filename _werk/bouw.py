@@ -54,16 +54,16 @@ def esc(t: str) -> str:
 KAART_CSS = """
 .kaart{text-align:left;cursor:pointer;background:#fff;color:#12263F;border:1px solid #EEF3EF;box-shadow:0 12px 28px rgba(18,38,63,.07);transition:transform .18s ease;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:9px;min-height:207px;font:inherit}
 .kaart:hover{transform:translateY(-4px)}
-.kaart[aria-pressed="true"]{background:#E4F4EA;border:1.5px solid #0E7C66;transform:rotate(-1deg)}
+.kaart[aria-pressed="true"]{background:#E4F4EA;border:1.5px solid #0B5D4A;transform:rotate(-1deg)}
 .kaart .label{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;letter-spacing:.06em}
 .kaart .label-uit{color:#56687A}
-.kaart .label-aan{color:#0E7C66}
+.kaart .label-aan{color:#0B5D4A}
 .kaart .rondje{width:14px;height:14px;border-radius:50%;border:2px solid #8A9BAA}
 .kaart b{font-family:'Bricolage Grotesque','Outfit',sans-serif;font-size:21px;line-height:1.2;font-weight:700;letter-spacing:-0.02em}
 .kaart .tekst{font-size:15px;line-height:1.6;color:#2A3D52}
 .kaart[aria-pressed="true"] .label-uit,.kaart[aria-pressed="true"] .zin{display:none}
 .kaart[aria-pressed="false"] .label-aan,.kaart[aria-pressed="false"] .hulp{display:none}
-.kaart:focus-visible{outline:3px solid #0E7C66;outline-offset:3px}
+.kaart:focus-visible{outline:3px solid #0B5D4A;outline-offset:3px}
 """
 
 KAART_JS = """<script>
@@ -86,7 +86,7 @@ def kaarten_html(kaarten) -> str:
         regels.append(
             '<button type="button" class="kaart" aria-pressed="false">'
             '<span class="label label-uit"><span class="rondje"></span>TIK ALS JE HET HERKENT</span>'
-            '<span class="label label-aan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E7C66" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>HERKEN IK</span>'
+            '<span class="label label-aan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B5D4A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>HERKEN IK</span>'
             f'<b>{esc(titel)}</b>'
             f'<span class="tekst zin">{esc(zin)}</span>'
             f'<span class="tekst hulp">{esc(hulp)}</span>'
@@ -99,8 +99,8 @@ def kaarten_html(kaarten) -> str:
 # De bestanden staan in /films (mp4 + -poster.jpg). Pas laden als iemand op een film tikt.
 # Nieuwe versie van de films: bestanden in films/ vervangen en ?v=… in FILM_JS ophogen (anders speelt de browser nog een dag de oude).
 FILM_CSS = """
-[data-film]:hover{border-color:#0E7C66 !important}
-[data-film]:focus-visible{outline:3px solid #0E7C66;outline-offset:3px}
+[data-film]:hover{border-color:#0B5D4A !important}
+[data-film]:focus-visible{outline:3px solid #0B5D4A;outline-offset:3px}
 .filmpop{border:0;padding:0;background:transparent;max-width:none;max-height:none;overflow:visible}
 .filmpop::backdrop{background:rgba(18,38,63,.82)}
 .filmpop .film-binnen{display:flex;flex-direction:column;align-items:center;gap:12px}
@@ -200,13 +200,13 @@ _nav = re.search(r'(<div class="kopbalk".*?<header [^>]*>(?:\s*<div aria-hidden=
 _voet = re.search(r"(<footer .*?</footer>)", _c, re.S).group(1)
 (doel / "bedankt.html").write_text(f"""{_kop}</head>
 <body>
-<div style="font-family: Inter, system-ui, sans-serif; font-size: 16px; color: #12263F; background: #FBFCF7; overflow-x: clip; min-height: 100vh; display: flex; flex-direction: column">
+<div style="font-family: Inter, system-ui, sans-serif; font-size: 16px; color: #12263F; background: #FAF8F2; overflow-x: clip; min-height: 100vh; display: flex; flex-direction: column">
 {_nav}
 <div style="position: relative; max-width: 1080px; margin: 0 auto; padding: 32px 22px 65px; display: flex; flex-direction: column; gap: 14px; width: 100%">
-<span style="align-self: flex-start; background: #fff; color: #0E7C66; font-weight: 700; letter-spacing: .06em; font-size: 14px; padding: 8px 14px; border-radius: 999px">BEDANKT</span>
+<span style="align-self: flex-start; background: #fff; color: #0B5D4A; font-weight: 700; letter-spacing: .06em; font-size: 14px; padding: 8px 14px; border-radius: 999px">BEDANKT</span>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', 'Outfit', sans-serif; font-size: clamp(38px, 5.2vw, 70px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">Fijn, we hebben je bericht</h1>
 <p style="margin: 0; font-size: 19px; color: #2A3D52; max-width: 630px; line-height: 1.55">We nemen zo snel mogelijk contact met je op. Tot die tijd: zet de koffie maar vast klaar.</p>
-<a href="/" style="align-self: flex-start; background: #0E7C66; color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; padding: 14px 25px; border-radius: 999px">← Terug naar Home</a>
+<a href="/" style="align-self: flex-start; background: #0B5D4A; color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; padding: 14px 25px; border-radius: 999px">← Terug naar Home</a>
 </div>
 </header>
 <div style="flex: 1"></div>
