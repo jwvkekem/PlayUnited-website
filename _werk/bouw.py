@@ -124,8 +124,8 @@ FILM_JS = """<script>
   document.querySelectorAll('[data-film]').forEach(function(k){
     k.addEventListener('click',function(){
       var n=k.getAttribute('data-film');terug=k;
-      titel.textContent=k.querySelector('span:nth-of-type(2)').textContent;
-      v.poster='/films/'+n+'-poster.jpg?v=3';v.src='/films/'+n+'.mp4?v=3';
+      titel.textContent=k.getAttribute('data-titel')||k.querySelector('span:nth-of-type(2)').textContent;
+      v.poster='/films/'+n+'-poster.jpg?v=4';v.src='/films/'+n+'.mp4?v=4';
       pop.showModal();var p=v.play();if(p&&p.catch)p.catch(function(){});
     });
   });
