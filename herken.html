@@ -110,13 +110,6 @@ a.s-kaart:hover{transform:translateY(-5px) rotate(-1deg);box-shadow:0 20px 38px 
 <button type="button" class="kaart" aria-pressed="false"><span class="label label-uit"><span class="rondje"></span>TIK ALS JE HET HERKENT</span><span class="label label-aan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B5D4A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>HERKEN IK</span><b>De clubavond? Daar wist niemand van.</b><span class="tekst zin">Het stond in het nieuws van de clubapp en er ging een mail rond. Maar je opent de app om een baan te reserveren, niet om nieuws te lezen. En de mail zakt weg tussen de rest.</span><span class="tekst hulp">Het bestuur zet de clubavond, de BBQ of de ledenvergadering in de app, en die staat op het beginscherm, precies waar je je baan reserveert. Zo weet iedereen wat er speelt, en dat zie je terug aan de opkomst. Zelfs de dresscode mist niemand meer.</span></button>
 <button type="button" class="kaart" aria-pressed="false"><span class="label label-uit"><span class="rondje"></span>TIK ALS JE HET HERKENT</span><span class="label label-aan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B5D4A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>HERKEN IK</span><b>We willen actieve leden, maar niet alles zelf regelen</b><span class="tekst zin">Toernooien, diensten, onderhoud, administratie: altijd dezelfde vaste kern. Hun racket ligt intussen stof te vangen.</span><span class="tekst hulp">PlayUnited regelt inschrijvingen, schema’s, uitslagen en diensten. De vaste kern staat eindelijk zelf weer op de baan. En omdat organiseren nu zo eenvoudig is, pakken anderen ook eens iets op.</span></button>
 </div>
-<div style="background: #fff; border: 1px solid #EEF3EF; box-shadow: 0 12px 28px rgba(18,38,63,.07); border-radius: 18px; padding: 25px 29px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px">
-<div style="flex: 999 1 378px; min-width: 0; display: flex; flex-direction: column; gap: 5px">
-<b id="herken-kop" style="font-family: 'Outfit', sans-serif; font-size: 25px; line-height: 1.2; font-weight: 400">Tik aan wat je herkent.</b>
-<span id="herken-zin" style="font-size: 17px; color: #2A3D52; line-height: 1.6" aria-live="polite">Bij elke kaart zie je meteen hoe PlayUnited helpt.</span>
-</div>
-<a href="/demo" style="background: #0B5D4A; color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; padding: 14px 23px; border-radius: 899px">Laten we erover praten</a>
-</div>
 </div>
 </section>
 <section style="max-width: 1080px; margin: 0 auto; padding: 22px 22px 0">
@@ -129,8 +122,7 @@ a.s-kaart:hover{transform:translateY(-5px) rotate(-1deg);box-shadow:0 20px 38px 
 <div style="background: #0B5D4A; color: #fff; border-radius: 29px; padding: 47px; display: flex; flex-wrap: wrap; align-items: center; gap: 25px; position: relative; overflow: hidden; box-shadow: 0 22px 44px rgba(11,93,74,.22)">
 <div aria-hidden="true" style="position: absolute; width: 234px; height: 234px; border-radius: 50%; background: #17917A; right: -63px; top: -81px"></div>
 <div style="position: relative; flex: 999 1 432px; min-width: 0; display: flex; flex-direction: column; gap: 9px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', 'Outfit', sans-serif; font-size: clamp(30px, 3.9vw, 52px); line-height: 1.02; font-weight: 800; letter-spacing: -0.03em">Laten we het over jullie club hebben</h2>
-<p style="margin: 0; font-size: 18px; color: #DCE5EC; line-height: 1.55">Wat speelt er bij jullie? Vertel het ons, wij komen graag langs.</p>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', 'Outfit', sans-serif; font-size: clamp(26px, 3.1vw, 40px); line-height: 1.08; font-weight: 800; letter-spacing: -0.03em">Een paar kaarten aangetikt? Dan hebben we iets te&nbsp;bespreken.</h2>
 </div>
 <a href="/demo" style="position: relative; background: #fff; color: #0B5D4A; text-decoration: none; font-weight: 600; font-size: 16px; padding: 14px 25px; border-radius: 899px">Plan een kennismaking</a>
 </div>
@@ -151,6 +143,7 @@ a.s-kaart:hover{transform:translateY(-5px) rotate(-1deg);box-shadow:0 20px 38px 
   var knoppen=document.querySelectorAll('.kaart');
   function bij(){
     var iets=false;knoppen.forEach(function(k){if(k.getAttribute('aria-pressed')==='true')iets=true;});
+    if(!kop||!zin)return;
     kop.textContent=iets?'Herkenbaar?':'Tik aan wat je herkent.';
     zin.textContent=iets?'Dan is jullie club precies de club waarvoor wij PlayUnited maken. We vertellen je er graag meer over, bij een kop koffie.':'Bij elke kaart zie je meteen hoe PlayUnited helpt.';
   }

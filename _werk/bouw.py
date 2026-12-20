@@ -72,6 +72,7 @@ KAART_JS = """<script>
   var knoppen=document.querySelectorAll('.kaart');
   function bij(){
     var iets=false;knoppen.forEach(function(k){if(k.getAttribute('aria-pressed')==='true')iets=true;});
+    if(!kop||!zin)return;
     kop.textContent=iets?'Herkenbaar?':'Tik aan wat je herkent.';
     zin.textContent=iets?'Dan is jullie club precies de club waarvoor wij PlayUnited maken. We vertellen je er graag meer over, bij een kop koffie.':'Bij elke kaart zie je meteen hoe PlayUnited helpt.';
   }
@@ -202,9 +203,7 @@ def pagina(naam: str) -> str:
         kaarten = kaarten_uit_script(html)
         assert len(kaarten) >= 5, "kaarten niet gevonden"
         inhoud = re.sub(r"<sc-for .*?</sc-for>", lambda m: kaarten_html(kaarten), inhoud, flags=re.S)
-        inhoud, n1 = re.subn(r'<b style="([^"]*)">\{\{ kop \}\}</b>', r'<b id="herken-kop" style="\1">Tik aan wat je herkent.</b>', inhoud)
-        inhoud, n2 = re.subn(r'<span style="([^"]*)">\{\{ zin \}\}</span>', r'<span id="herken-zin" style="\1" aria-live="polite">Bij elke kaart zie je meteen hoe PlayUnited helpt.</span>', inhoud)
-        assert n1 == 1 and n2 == 1, "kop of zin van Herken niet gevonden"
+        # Het witte balkje met kop en zin onder de kaarten is weg (S-208a, 20 dec).
         extra_css, extra_js = KAART_CSS, KAART_JS
     if "data-film=" in inhoud:
         extra_css += FILM_CSS
