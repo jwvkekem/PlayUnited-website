@@ -267,6 +267,8 @@ def pagina(naam: str) -> str:
     assert "{{" not in inhoud and "<sc-" not in inhoud, f"nog canvas-code in {naam}"
     if extra_css:
         helmet = helmet.replace("</style>", extra_css + "</style>")
+    # Vindbaar voor Google sinds 20 dec (JW: noindex mag eraf); de bedankpagina houdt noindex.
+    canoniek = "" if uitnaam == "index.html" else uitnaam[:-5]
     return f"""<!doctype html>
 <html lang="nl">
 <head>
@@ -274,7 +276,7 @@ def pagina(naam: str) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titel}</title>
 <meta name="description" content="{omschrijving}">
-<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.play-united.nl/{canoniek}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 {helmet}
 </head>
