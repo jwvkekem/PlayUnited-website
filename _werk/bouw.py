@@ -300,6 +300,8 @@ _c = (doel / "demo.html").read_text(encoding="utf-8")
 _kop = _c[:_c.index("</head>")]
 _kop = re.sub(r"<title>.*?</title>", "<title>Bedankt – PlayUnited</title>", _kop)
 _kop = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Bedankt voor je bericht aan PlayUnited.">', _kop)
+_kop, _n = re.subn(r'<link rel="canonical"[^>]*>', '<meta name="robots" content="noindex">', _kop)
+assert _n == 1
 _nav = re.search(r'(<div class="kopbalk".*?<header [^>]*>(?:\s*<div aria-hidden="true"[^>]*></div>)*)', _c, re.S).group(1)
 _voet = re.search(r"(<footer .*?</footer>)", _c, re.S).group(1)
 (doel / "bedankt.html").write_text(f"""{_kop}</head>
