@@ -188,6 +188,53 @@ if(document.fonts&&document.fonts.ready){document.fonts.ready.then(klaar)}else{w
 </script>"""
 
 
+# Flipperkast (Waar we voor staan, 20 dec): bij het scrollen naar 'Iedereen telt mee' schiet een bal tevoorschijn die
+# elk vakje aantikt en tussendoor tegen het groene vak erboven ketst. Eén keer, alleen breed scherm, niet bij 'minder beweging'.
+FLIP_JS = """<script>
+(function(){
+var rij=document.querySelector('[data-flipper]'),dak=document.querySelector('[data-flipperdak]'),plaatje=document.querySelector('.s-balvak svg');
+if(!rij||!dak||!plaatje||!window.IntersectionObserver||!window.requestAnimationFrame)return;
+if(window.innerWidth<=820||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+var gedaan=false;
+function tik(el,dy){ if(el.animate)el.animate([{transform:'translateY(0)'},{transform:'translateY('+dy+'px)'},{transform:'translateY(0)'}],{duration:260,easing:'ease-out'}); }
+function start(){
+  var R=17,sy=window.scrollY,sx=window.scrollX,vakken=[].slice.call(rij.children),d=dak.getBoundingClientRect();
+  if(vakken.length<2)return;
+  var rs=vakken.map(function(v){return v.getBoundingClientRect()});
+  for(var i=1;i<rs.length;i++){if(Math.abs(rs[i].top-rs[0].top)>4)return}
+  var yKaart=rs[0].top+sy-R,yDak=d.bottom+sy+R;
+  if(yKaart-yDak<60)return;
+  var pt=[{x:-2*R,y:(yKaart+yDak)/2}];
+  rs.forEach(function(r,i){
+    pt.push({x:r.left+sx+r.width/2,y:yKaart,el:vakken[i],dy:5});
+    if(i<rs.length-1){var mx=(r.right+rs[i+1].left)/2+sx;pt.push({x:Math.min(Math.max(mx,d.left+sx+R),d.right+sx-R),y:yDak,el:dak,dy:-4})}
+  });
+  pt.push({x:document.documentElement.clientWidth+3*R,y:yDak+10});
+  var bal=document.createElement('div');bal.setAttribute('aria-hidden','true');
+  bal.style.cssText='position:absolute;left:0;top:0;width:'+(2*R)+'px;height:'+(2*R)+'px;z-index:5;pointer-events:none;will-change:transform';
+  var b=plaatje.cloneNode(true);b.removeAttribute('class');b.setAttribute('width',2*R);b.setAttribute('height',2*R);b.style.cssText='display:block';
+  bal.appendChild(b);
+  var oud=document.documentElement.style.overflowX;document.documentElement.style.overflowX='clip';
+  document.body.appendChild(bal);
+  var V=620,seg=0,af=0,hoek=0,vorige=0;
+  function stap(nu){
+    var dt=Math.min(0.032,(nu-(vorige||nu))/1000);vorige=nu;
+    var a=pt[seg],z=pt[seg+1],L=Math.sqrt((z.x-a.x)*(z.x-a.x)+(z.y-a.y)*(z.y-a.y));
+    af+=V*dt;hoek+=V*dt/R*0.6;
+    if(af>=L){ if(z.el)tik(z.el,z.dy); seg++;af=0; if(seg>=pt.length-1){bal.remove();document.documentElement.style.overflowX=oud;return} a=pt[seg];z=pt[seg+1];L=1 }
+    var f=Math.min(1,af/L),x=a.x+(z.x-a.x)*f,y=a.y+(z.y-a.y)*f;
+    bal.style.transform='translate('+(x-R)+'px,'+(y-R)+'px)';
+    b.style.transform='rotate('+hoek+'rad)';
+    requestAnimationFrame(stap);
+  }
+  requestAnimationFrame(stap);
+}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!gedaan){gedaan=true;io.disconnect();setTimeout(start,250)}})},{threshold:0.55});
+io.observe(rij);
+})();
+</script>"""
+
+
 BALK_JS = """<script>
 (function(){var b=document.querySelector('.kopbalk');if(!b)return;function z(){b.classList.toggle('vast',window.scrollY>4)}z();window.addEventListener('scroll',z,{passive:true})})();
 </script>"""
@@ -211,6 +258,8 @@ def pagina(naam: str) -> str:
         extra_js += FILM_JS
     if "data-balroute" in inhoud:
         extra_js += BAL_JS
+    if "data-flipper" in inhoud:
+        extra_js += FLIP_JS
     # formulieren: na versturen naar de bedankpagina
     inhoud = inhoud.replace('<form name="demo" method="POST"', '<form name="demo" method="POST" action="/bedankt"')
     inhoud = inhoud.replace('class="kopbalk{{ balkVast }}"', 'class="kopbalk"')
