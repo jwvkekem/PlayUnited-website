@@ -135,6 +135,55 @@ FILM_JS = """<script>
 })();
 </script>"""
 
+# Bal die over de pagina rolt (fact sheet): valt op de kop, rolt naar rechts, valt op de tabel, rolt door en valt eraf.
+# Staat aan op een pagina waar het balvak data-balroute heeft. Alleen op brede schermen en zonder 'minder beweging'.
+BAL_JS = """<script>
+(function(){
+var vak=document.querySelector('.s-balvak[data-balroute]'),kop=document.querySelector('header h1'),kaart=document.querySelector('.fs-tabel');
+if(!vak||!kop||!kaart||!window.requestAnimationFrame)return;
+if(window.innerWidth<=820||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+var plaatje=vak.querySelector('svg');if(!plaatje)return;
+function start(){
+  var R=32,sy=window.scrollY,r=document.createRange();r.selectNodeContents(kop);
+  var t=r.getBoundingClientRect(),k=kaart.getBoundingClientRect();
+  if(!t.width||k.top<t.bottom)return;
+  var fs=parseFloat(getComputedStyle(kop).fontSize)||60;
+  var tekstTop=t.top+sy+fs*0.2,tekstL=t.left,tekstR=t.right,kaartTop=k.top+sy+1,kaartR=Math.min(k.right-6,document.documentElement.clientWidth-R*1.45-26);
+  var bal=document.createElement('div');
+  bal.setAttribute('aria-hidden','true');
+  bal.style.cssText='position:absolute;left:0;top:0;width:'+(2*R)+'px;height:'+(2*R)+'px;z-index:5;pointer-events:none;will-change:transform';
+  var b=plaatje.cloneNode(true);b.removeAttribute('class');b.setAttribute('width',2*R);b.setAttribute('height',2*R);b.style.cssText='display:block';
+  bal.appendChild(b);
+  var sch=document.createElement('div');
+  sch.style.cssText='position:absolute;left:0;top:0;width:'+(1.3*R)+'px;height:6px;border-radius:50%;background:rgba(18,38,63,.16);z-index:4;pointer-events:none';
+  sch.setAttribute('aria-hidden','true');
+  document.body.appendChild(sch);document.body.appendChild(bal);
+  vak.style.display='none';
+  var x=tekstL+R+fs*0.35,y=tekstTop-260,vx=0,vy=0,hoek=0,G=1500,rolt=false,vorige=0,eind=Math.max(document.documentElement.scrollHeight,kaartTop+600);
+  function grond(){ if(x<=tekstR+R*0.15&&y<=tekstTop+1)return tekstTop; if(x<=kaartR+R*0.2)return kaartTop; return Infinity; }
+  function stap(nu){
+    var dt=Math.min(0.032,(nu-(vorige||nu))/1000);vorige=nu;
+    var g=grond(),opGrond=false;
+    vy+=G*dt;y+=vy*dt;
+    if(y>=g){y=g;if(vy>90){vy=-vy*(g===tekstTop?0.28:0.42)}else{vy=0;opGrond=true;rolt=true}}
+    if(g===Infinity){vx*=Math.pow(0.0004,dt)}
+    else if(rolt){var doel=(g===tekstTop)?150:170;vx+=(doel-vx)*Math.min(1,dt*2.2)}
+    x=Math.min(x+vx*dt,document.documentElement.clientWidth-R*1.45-2);hoek+=vx*dt/R;
+    bal.style.transform='translate('+(x-R)+'px,'+(y-2*R)+'px)';
+    b.style.transform='rotate('+hoek+'rad)';
+    var hoogte=g===Infinity?999:g-y,o=Math.max(0,1-hoogte/140);
+    sch.style.opacity=o;sch.style.transform='translate('+(x-0.65*R)+'px,'+((g===Infinity?y:g)-3)+'px) scale('+(0.5+0.5*o)+')';
+    if(y-2*R>Math.min(eind,window.scrollY+window.innerHeight+200)){bal.remove();sch.remove();return}
+    requestAnimationFrame(stap);
+  }
+  requestAnimationFrame(stap);
+}
+function klaar(){setTimeout(start,500)}
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(klaar)}else{window.addEventListener('load',klaar)}
+})();
+</script>"""
+
+
 BALK_JS = """<script>
 (function(){var b=document.querySelector('.kopbalk');if(!b)return;function z(){b.classList.toggle('vast',window.scrollY>4)}z();window.addEventListener('scroll',z,{passive:true})})();
 </script>"""
@@ -158,6 +207,8 @@ def pagina(naam: str) -> str:
         extra_css += FILM_CSS
         inhoud = inhoud + "\n" + FILM_HTML
         extra_js += FILM_JS
+    if "data-balroute" in inhoud:
+        extra_js += BAL_JS
     # formulieren: na versturen naar de bedankpagina
     inhoud = inhoud.replace('<form name="demo" method="POST"', '<form name="demo" method="POST" action="/bedankt"')
     inhoud = inhoud.replace('class="kopbalk{{ balkVast }}"', 'class="kopbalk"')
