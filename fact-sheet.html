@@ -142,7 +142,10 @@ function start(){
   sch.setAttribute('aria-hidden','true');
   document.body.appendChild(sch);document.body.appendChild(bal);
   vak.style.display='none';
-  var x=tekstL+R+fs*0.35,y=tekstTop-260,vx=0,vy=0,hoek=0,G=1500,rolt=false,vorige=0,eind=Math.max(document.documentElement.scrollHeight,kaartTop+600);
+  var logo=document.querySelector('.kopbalk nav a'),balk=document.querySelector('.kopbalk'),lr=logo&&logo.getBoundingClientRect(),br=balk&&balk.getBoundingClientRect();
+  var x=tekstL+R+fs*0.35,y=tekstTop-260;
+  if(lr&&br&&lr.width){x=Math.min(Math.max(lr.right+R+12,tekstL+R*0.6),tekstR-R);y=Math.min(br.bottom+sy-6,tekstTop-20)}
+  var vx=0,vy=0,hoek=0,G=1500,rolt=false,vorige=0,eind=Math.max(document.documentElement.scrollHeight,kaartTop+600);
   function grond(){ if(x<=tekstR+R*0.15&&y<=tekstTop+1)return tekstTop; if(x<=kaartR+R*0.2)return kaartTop; return Infinity; }
   function stap(nu){
     var dt=Math.min(0.032,(nu-(vorige||nu))/1000);vorige=nu;
