@@ -139,7 +139,7 @@ FILM_JS = """<script>
 # Staat aan op een pagina waar het balvak data-balroute heeft. Alleen op brede schermen en zonder 'minder beweging'.
 BAL_JS = """<script>
 (function(){
-var vak=document.querySelector('.s-balvak[data-balroute]'),kop=document.querySelector('header h1'),kaart=document.querySelector('.fs-tabel');
+var vak=document.querySelector('.s-balvak[data-balroute]'),kop=document.querySelector('header h1'),kaart=document.querySelector('[data-balkaart],.fs-tabel');
 if(!vak||!kop||!kaart||!window.requestAnimationFrame)return;
 if(window.innerWidth<=820||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
 var plaatje=vak.querySelector('svg');if(!plaatje)return;

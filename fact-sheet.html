@@ -122,7 +122,7 @@ a.s-kaart:hover{transform:translateY(-5px) rotate(-1deg);box-shadow:0 20px 38px 
 </div>
 <script>
 (function(){
-var vak=document.querySelector('.s-balvak[data-balroute]'),kop=document.querySelector('header h1'),kaart=document.querySelector('.fs-tabel');
+var vak=document.querySelector('.s-balvak[data-balroute]'),kop=document.querySelector('header h1'),kaart=document.querySelector('[data-balkaart],.fs-tabel');
 if(!vak||!kop||!kaart||!window.requestAnimationFrame)return;
 if(window.innerWidth<=820||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
 var plaatje=vak.querySelector('svg');if(!plaatje)return;
