@@ -20,7 +20,7 @@ PAGINAS = {
     "Waarvoor.dc.html": ("waar-we-voor-staan.html", "Waar we voor staan – PlayUnited",
                          "Een vereniging is meer dan een plek met banen. Waar PlayUnited voor staat en wat we willen bereiken."),
     "Hoe.dc.html": ("hoe-het-werkt.html", "Hoe het werkt – PlayUnited",
-                    "Hoe PlayUnited werkt: van ik wil spelen tot medespelers, activiteit, baan en iets terugdoen voor de club."),
+                    "Hoe PlayUnited werkt: van ik wil spelen tot medespelers, activiteit, baan en minder regelwerk voor het bestuur."),
     "OverOns.dc.html": ("over-ons.html", "Over ons – PlayUnited",
                         "Wij zijn John Willem, Pam en Oscar en spelen zelf tennis en padel. PlayUnited is ontstaan bij DDH in Zwijndrecht."),
     "Apps.dc.html": ("fact-sheet.html", "Fact sheet: welke app doet wat? – PlayUnited",
