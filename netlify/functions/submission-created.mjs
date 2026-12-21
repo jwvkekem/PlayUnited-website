@@ -1,4 +1,4 @@
-// Stuurt elk bericht van het formulier "demo" (Plan een kennismaking) per mail door (S-211a, 21 dec 2026).
+// Stuurt elk bericht van het formulier "demo" (Plan een kennismaking) per mail door (S-211a, 21 dec 2026; sleutel ingesteld 21 dec).
 // Netlify roept deze functie vanzelf aan na elke goedgekeurde inzending (de naam van het bestand bepaalt dat).
 // Instellingen in Netlify (Project configuration > Environment variables), nooit in de code:
 //   BREVO_API_KEY  sleutel van Brevo (verplicht)
