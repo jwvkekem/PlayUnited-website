@@ -3,9 +3,20 @@
   publish = "."
   command = ""
 
+# Formulierbericht per mail doorsturen (S-211a): netlify/functions/submission-created.mjs
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
 # De werkbestanden hoeven niet online.
 [[redirects]]
   from = "/_werk/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/netlify/*"
   to = "/"
   status = 301
   force = true
