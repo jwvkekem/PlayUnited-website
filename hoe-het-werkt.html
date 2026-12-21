@@ -48,6 +48,8 @@ a.s-kaart:hover{transform:translateY(-5px) rotate(-1deg);box-shadow:0 20px 38px 
 @media (prefers-reduced-motion: reduce){.s-bal,.s-schaduw{animation:none}}
 @media (max-width: 820px){.s-balvak{display:none}}
 
+@media (max-width: 700px){.baanlijnen{display:none}}
+
 [data-film]:hover{border-color:#0B5D4A !important}
 [data-film]:focus-visible{outline:3px solid #0B5D4A;outline-offset:3px}
 .filmpop{border:0;padding:0;background:transparent;max-width:none;max-height:none;overflow:visible}
@@ -91,7 +93,7 @@ a.s-kaart:hover{transform:translateY(-5px) rotate(-1deg);box-shadow:0 20px 38px 
 </nav>
 </div>
 <header style="position: relative; overflow: hidden; background: #FAF8F2; padding-top: 74px; padding-bottom: 10px">
-<svg aria-hidden="true" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<svg class="baanlijnen" aria-hidden="true" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%">
 <g transform="rotate(-10 720 260)" fill="none" stroke="#0B5D4A" stroke-opacity=".16" stroke-width="4"><rect x="130" y="40" width="1320" height="580"></rect><path d="M790 40V620M330 40V620M1250 40V620M330 330H1250"></path></g>
 </svg>
 <div class="s-balvak" aria-hidden="true" style="position: absolute; right: max(40px, calc(50% - 500px)); bottom: 78px; width: 96px">
