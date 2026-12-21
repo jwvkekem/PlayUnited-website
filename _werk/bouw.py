@@ -11,8 +11,8 @@ bron = Path(sys.argv[1])
 doel = Path(sys.argv[2])
 
 PAGINAS = {
-    "Main.dc.html": ("index.html", "PlayUnited – Samen spelen, samen club",
-                     "Wij verbinden leden. Leden vinden makkelijk medespelers op hun niveau, en de organisatie loopt grotendeels vanzelf. Voor tennis- en padelverenigingen."),
+    "Main.dc.html": ("index.html", "PlayUnited: één app, de hele club doet mee",
+                     "PlayUnited stuurt je leden wat bij ze past: een potje op hun niveau, een toernooi, een dienst. Leden hoeven niet te zoeken, het bestuur hoeft minder te regelen. Voor tennis- en padelverenigingen."),
     "Waarom.dc.html": ("waarom.html", "Waarom PlayUnited",
                        "Het clubgevoel terug op jullie club. Leden spelen steeds vaker in hun eigen groepje. Zo zorgen jullie dat iedereen weer aansluiting vindt."),
     "Herken.dc.html": ("herken.html", "Herken je dit? – PlayUnited",
@@ -277,6 +277,16 @@ def pagina(naam: str) -> str:
 <title>{titel}</title>
 <meta name="description" content="{omschrijving}">
 <link rel="canonical" href="https://www.play-united.nl/{canoniek}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PlayUnited">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:url" content="https://www.play-united.nl/{canoniek}">
+<meta property="og:title" content="{titel}">
+<meta property="og:description" content="{omschrijving}">
+<meta property="og:image" content="https://www.play-united.nl/deelplaatje.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 {helmet}
 </head>
@@ -302,6 +312,7 @@ _kop = re.sub(r"<title>.*?</title>", "<title>Bedankt – PlayUnited</title>", _k
 _kop = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Bedankt voor je bericht aan PlayUnited.">', _kop)
 _kop, _n = re.subn(r'<link rel="canonical"[^>]*>', '<meta name="robots" content="noindex">', _kop)
 assert _n == 1
+_kop = re.sub(r'<meta (?:property="og:|name="twitter:)[^>]*>\n', "", _kop)
 _nav = re.search(r'(<div class="kopbalk".*?<header [^>]*>(?:\s*<div aria-hidden="true"[^>]*></div>)*)', _c, re.S).group(1)
 _voet = re.search(r"(<footer .*?</footer>)", _c, re.S).group(1)
 (doel / "bedankt.html").write_text(f"""{_kop}</head>
