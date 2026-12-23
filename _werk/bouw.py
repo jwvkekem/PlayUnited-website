@@ -126,7 +126,7 @@ FILM_JS = """<script>
     k.addEventListener('click',function(){
       var n=k.getAttribute('data-film');terug=k;
       titel.textContent=k.getAttribute('data-titel')||k.querySelector('span:nth-of-type(2)').textContent;
-      v.poster='/films/'+n+'-poster.jpg?v=6';v.src='/films/'+n+'.mp4?v=6';
+      v.poster='/films/'+n+'-poster.jpg?v=7';v.src='/films/'+n+'.mp4?v=7';
       pop.showModal();var p=v.play();if(p&&p.catch)p.catch(function(){});
     });
   });
